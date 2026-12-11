@@ -15,7 +15,7 @@ export interface FormSectionProps {
 }
 
 /** The caption's classes, for a section whose caption is a control rather than a heading. */
-export const FORM_SECTION_CAPTION = "text-label font-semibold text-brand";
+export const FORM_SECTION_CAPTION = "text-label font-semibold text-brand-text";
 
 export function FormSection({ title, "aria-label": ariaLabel, children, className }: FormSectionProps) {
   return (

@@ -58,7 +58,7 @@ export function ResourceDetailPanel({ kind, resourceId, resourceName, range, onC
   return (
     <aside aria-label={resourceName} className="flex h-full min-h-0 w-80 shrink-0 flex-col border-l border-border bg-background">
       <header className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
-        <h3 className="truncate text-sm font-semibold text-brand">{resourceName}</h3>
+        <h3 className="truncate text-sm font-semibold text-brand-text">{resourceName}</h3>
         <IconButton label={t("Close")} onClick={onClose}>
           <X />
         </IconButton>
@@ -71,7 +71,7 @@ export function ResourceDetailPanel({ kind, resourceId, resourceName, range, onC
         )}
         <section className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <h4 className="text-label font-semibold text-brand">{t("Planboard:Resources.UnavailabilityInRange")}</h4>
+            <h4 className="text-label font-semibold text-brand-text">{t("Planboard:Resources.UnavailabilityInRange")}</h4>
             {canManage && (
               <IconButton label={t("Planboard:Resources.NewUnavailability")} onClick={() => setEditing("new")}>
                 <Plus />
@@ -111,7 +111,7 @@ export function ResourceDetailPanel({ kind, resourceId, resourceName, range, onC
           )}
         </section>
         <section className="flex flex-col gap-2">
-          <h4 className="text-label font-semibold text-brand">{t("Planboard:Resources.WorkingPattern")}</h4>
+          <h4 className="text-label font-semibold text-brand-text">{t("Planboard:Resources.WorkingPattern")}</h4>
           {availability.isLoading ? <Skeleton className="h-40 w-full" /> : <WorkingPatternEditor kind={kind} resourceId={resourceId} patterns={patterns} canManage={canManage} />}
         </section>
       </div>

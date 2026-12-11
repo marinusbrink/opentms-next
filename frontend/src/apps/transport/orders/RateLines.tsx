@@ -107,7 +107,7 @@ export function RateLinesGrid({ rows: lines, currency, editable, toolbar, onErro
               flex: 1,
               cellRenderer: (p: { value: string | null | undefined; data: RateLineRow | undefined }) =>
                 p.data?.anchorTripId ? (
-                  <button type="button" className="text-brand hover:underline" onClick={() => openRecord("TransportTrip", p.data!.anchorTripId!)}>
+                  <button type="button" className="text-brand-text hover:underline" onClick={() => openRecord("TransportTrip", p.data!.anchorTripId!)}>
                     {p.value || p.data.anchorTripId.slice(0, 8)}
                   </button>
                 ) : null,

@@ -121,7 +121,7 @@ const SUB_TAB_LIST = "h-8 justify-start gap-0 rounded-none p-0";
 const SUB_TAB =
   "h-8 flex-none rounded-none border-0 px-3 text-label font-semibold tracking-wide text-muted-foreground uppercase after:bottom-0 after:bg-brand hover:text-foreground data-active:text-foreground";
 /** The address-type tabs read like the block's caption (the switch beside them): caption size and brand ink, the active one underlined. */
-const CAPTION_TAB = `h-7 flex-none rounded-none border-0 px-3 ${FORM_SECTION_CAPTION} after:bottom-0 after:bg-brand hover:text-brand data-active:text-brand`;
+const CAPTION_TAB = `h-7 flex-none rounded-none border-0 px-3 ${FORM_SECTION_CAPTION} after:bottom-0 after:bg-brand hover:text-brand-text data-active:text-brand-text`;
 
 interface BankRow {
   key: string;

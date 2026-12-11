@@ -1,46 +1,87 @@
 /*
- * OpenTMS Next: proposed UI theme tokens (phase 2, 2026-10-09).
+ * OpenTMS Next: UI theme tokens.
+ * Phase 2 (2026-10-09); visual direction "office suite, fresh" with house colours (2026-12-11, D-36, D-37).
  * Source of truth for token names: conventions/ui/tokens.md.
  *
  * Where it goes: frontend/src/styles/opentms-theme.css, imported in src/index.css
  * after "shadcn/tailwind.css". It ADDS to the stock shadcn tokens already in index.css
- * and does not redefine them, except --brand, which moves here.
+ * and redefines only --brand, --primary, --primary-foreground and --ring (remove those four
+ * from index.css, light and dark, when installing).
  *
  * Tailwind v4: names under @theme become utilities, for example
  *   --color-brand          -> bg-brand, text-brand
  *   --container-dialog-sm  -> max-w-dialog-sm
  *   --text-label           -> text-label
  *   --spacing-dialog-header -> h-dialog-header
+ *   --radius-pane          -> rounded-pane
+ *   --shadow-pane          -> shadow-pane
  */
 
 /* ---------------------------------------------------------------- runtime values */
 
 :root {
-  /* Brand (D-01). The default is the product blue. applyTenantTheme() overwrites
-     --brand at runtime with the tenant colour (App.UiManagement.Theme / CustomColor).
-     Everything else derives from it, so never set the derived tokens by hand. */
-  --brand: #0F6CBD;
+  /* House colours (D-01 revised, D-36). A company sets one or two house colours.
+     applyTenantTheme() is the ONLY code that sets the five values below:
+       --brand                     the main house colour
+       --brand-accent              the second house colour (defaults to --brand)
+       --brand-foreground          white or near-black, whichever contrasts best with --brand
+       --brand-accent-foreground   the same for --brand-accent
+       --brand-text                --brand darkened until it reads at 4.5:1 on white (links, captions)
+     The defaults are the product petrol. Everything else derives from these values,
+     so never set a derived token by hand. */
+  --brand: #0B7A75;
+  --brand-accent: var(--brand);
   --brand-foreground: #FFFFFF;
-  --brand-hover: color-mix(in oklab, var(--brand) 82%, black);
-  --brand-subtle: color-mix(in oklab, var(--brand) 12%, white);   /* hover rows, active nav */
-  --brand-soft: color-mix(in oklab, var(--brand) 27%, white);     /* old --filogic-base-transparent-color */
+  --brand-accent-foreground: #FFFFFF;
+  --brand-text: #0A6662;
+  --brand-hover: color-mix(in oklab, var(--brand) 85%, black);
+  --brand-subtle: color-mix(in oklab, var(--brand) 12%, white);   /* selected rows, active nav, hover */
+  --brand-soft: color-mix(in oklab, var(--brand) 27%, white);     /* drop zones, soft highlight */
 
-  /* Surfaces */
-  --surface-page: #F8F9FA;      /* page, nav pane, command bar (already used in the new app) */
-  --surface-section: #FAFAFB;   /* form section cards in dialogs (invoice-detail convention) */
+  /* The house colour is the primary colour (UI-TOK-002, D-36). */
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --ring: var(--brand);
+
+  /* Shell: canvas and panes (UI-TOK-010, D-37). The canvas is a neutral grey with a trace
+     of the house colour; content sits on white panes that float on it. */
+  --surface-canvas: color-mix(in oklab, var(--brand) 6%, #E9EDF2);
+  --surface-pane: var(--background);
+  --pane-gap: 8px;
+  --pane-radius: 12px;
+  --pane-shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 4px 16px rgb(16 24 40 / 0.05);
+
+  /* App bar. Style "light" (default): the bar is part of the canvas. Style "solid":
+     applyTenantTheme() sets data-app-bar="solid" on <html> and the bar takes the second
+     house colour (see the rule below this block). */
+  --app-bar-bg: var(--surface-canvas);
+  --app-bar-fg: var(--foreground);
+  --app-bar-muted: var(--muted-foreground);
+  --app-bar-search-bg: var(--background);
+
+  /* Older surfaces keep their names; the page colour is now the canvas. */
+  --surface-page: var(--surface-canvas);
+  --surface-section: #F7F8FA;   /* form section cards in dialogs */
   --border-section: rgb(0 0 0 / 0.06);
 
   /* Semantic tones (D-02 fallbacks, feedback, badges). The fg value is also the solid colour. */
-  --tone-neutral-fg: #5F6368;
-  --tone-neutral-bg: #F1F3F4;
-  --tone-info-fg: #1A73E8;
-  --tone-info-bg: color-mix(in oklab, var(--tone-info-fg) 12%, white);
-  --tone-success-fg: #1A8A42;
-  --tone-success-bg: color-mix(in oklab, var(--tone-success-fg) 12%, white);
-  --tone-warning-fg: #B26A00;
-  --tone-warning-bg: color-mix(in oklab, #F5A302 18%, white);
-  --tone-danger-fg: #D93025;
-  --tone-danger-bg: color-mix(in oklab, var(--tone-danger-fg) 12%, white);
+  --tone-neutral-fg: #4A5361;
+  --tone-neutral-bg: #F1F3F5;
+  --tone-info-fg: #0F5FA6;
+  --tone-info-bg: color-mix(in oklab, var(--tone-info-fg) 10%, white);
+  --tone-success-fg: #0E6B35;
+  --tone-success-bg: color-mix(in oklab, var(--tone-success-fg) 10%, white);
+  --tone-warning-fg: #8A4B00;
+  --tone-warning-bg: color-mix(in oklab, #F5A302 16%, white);
+  --tone-danger-fg: #B4232A;
+  --tone-danger-bg: color-mix(in oklab, var(--tone-danger-fg) 10%, white);
+
+  /* Agent work (UI-TOK-011, UI-AGT). A fixed product colour, never the house colour, so
+     agent work looks the same in every company. Always shown with the spark icon. */
+  --agent: #C4501B;
+  --agent-foreground: #FFFFFF;
+  --agent-subtle: #FFF6F1;
+  --agent-border: #F4D3C2;
 
   /* Row flags: user-chosen markers on records, 8 fixed colours (old app set) */
   --flag-red: #E53935;
@@ -57,16 +98,25 @@
   --grid-header-height: 40px;
   --grid-font-size: 13px;
   --grid-totals-row-height: 30px;
-  --grid-selected-row-bg: var(--brand);            /* old app: brand fill with white text */
-  --grid-selected-row-fg: var(--brand-foreground);
+  --grid-selected-row-bg: var(--brand-subtle);      /* tinted, not filled (A21) */
+  --grid-selected-row-fg: var(--foreground);
+}
+
+:root[data-app-bar="solid"] {
+  --app-bar-bg: var(--brand-accent);
+  --app-bar-fg: var(--brand-accent-foreground);
+  --app-bar-muted: color-mix(in oklab, var(--brand-accent-foreground) 75%, var(--brand-accent));
+  --app-bar-search-bg: var(--background);
 }
 
 .dark {
-  --brand-foreground: #FFFFFF;
   --brand-subtle: color-mix(in oklab, var(--brand) 22%, black);
   --brand-soft: color-mix(in oklab, var(--brand) 35%, black);
-  --surface-page: var(--background);
-  --surface-section: oklch(0.205 0 0);
+  --brand-text: color-mix(in oklab, var(--brand) 70%, white);
+  --surface-canvas: color-mix(in oklab, var(--brand) 6%, #0E1116);
+  --surface-pane: oklch(0.205 0 0);
+  --pane-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --surface-section: oklch(0.24 0 0);
   --border-section: rgb(255 255 255 / 0.08);
   --tone-neutral-bg: oklch(0.269 0 0);
   --tone-neutral-fg: oklch(0.85 0 0);
@@ -74,6 +124,8 @@
   --tone-success-bg: color-mix(in oklab, var(--tone-success-fg) 25%, black);
   --tone-warning-bg: color-mix(in oklab, #F5A302 25%, black);
   --tone-danger-bg: color-mix(in oklab, var(--tone-danger-fg) 25%, black);
+  --agent-subtle: color-mix(in oklab, var(--agent) 18%, black);
+  --agent-border: color-mix(in oklab, var(--agent) 40%, black);
 }
 
 /* ---------------------------------------------------------------- Tailwind mapping */
@@ -82,12 +134,26 @@
   /* colours */
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-foreground: var(--brand-accent-foreground);
+  --color-brand-text: var(--brand-text);
   --color-brand-hover: var(--brand-hover);
   --color-brand-subtle: var(--brand-subtle);
   --color-brand-soft: var(--brand-soft);
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-pane: var(--surface-pane);
   --color-surface-page: var(--surface-page);
   --color-surface-section: var(--surface-section);
   --color-border-section: var(--border-section);
+  --color-app-bar: var(--app-bar-bg);
+  --color-app-bar-foreground: var(--app-bar-fg);
+  --color-app-bar-muted: var(--app-bar-muted);
+  --color-app-bar-search: var(--app-bar-search-bg);
+
+  --color-agent: var(--agent);
+  --color-agent-foreground: var(--agent-foreground);
+  --color-agent-subtle: var(--agent-subtle);
+  --color-agent-border: var(--agent-border);
 
   --color-tone-neutral: var(--tone-neutral-fg);
   --color-tone-neutral-bg: var(--tone-neutral-bg);
@@ -108,6 +174,11 @@
   --color-flag-pink: var(--flag-pink);
   --color-flag-brown: var(--flag-brown);
   --color-flag-grey: var(--flag-grey);
+
+  /* panes -> rounded-pane, shadow-pane, gap-pane / p-pane */
+  --radius-pane: var(--pane-radius);
+  --shadow-pane: var(--pane-shadow);
+  --spacing-pane: var(--pane-gap);
 }
 
 @theme {
@@ -116,6 +187,8 @@
   --text-label--line-height: 1rem;
   --text-title: 0.9375rem;          /* dialog title, 15px */
   --text-title--line-height: 1.25rem;
+  --text-pane-title: 1.25rem;       /* list and reading pane title, 20px (UI-PAGE-002) */
+  --text-pane-title--line-height: 1.75rem;
 
   /* dialog size tiers (D-16) -> max-w-dialog-* */
   --container-dialog-confirm: 26.25rem;   /* 420px */
@@ -123,7 +196,12 @@
   --container-dialog-md: 55rem;           /* 880px */
   --container-dialog-lg: 85rem;           /* 1360px */
 
-  /* fixed heights -> h-dialog-header, h-command-bar */
-  --spacing-dialog-header: 2.75rem;       /* 44px brand bar on entity editors (D-05; 38px in the old app, taller with the ribbon look of 2026-10-10) */
-  --spacing-command-bar: 2.5rem;          /* 40px, matches AppCommandBar strip */
+  /* shell widths -> w-nav-pane, w-reading-pane */
+  --container-nav-pane: 14.25rem;         /* 228px */
+  --container-reading-pane: 26.25rem;     /* 420px */
+
+  /* fixed heights -> h-dialog-header, h-command-bar, h-app-bar */
+  --spacing-dialog-header: 2.75rem;       /* 44px brand bar on entity editors (D-05) */
+  --spacing-command-bar: 2.5rem;          /* 40px, matches the AppCommandBar strip */
+  --spacing-app-bar: 3rem;                /* 48px */
 }

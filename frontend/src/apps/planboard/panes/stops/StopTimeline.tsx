@@ -149,7 +149,7 @@ export function StopTimeline({ trip, stops, editable, activityName, selectedStop
     <div ref={listRef} role="list" aria-label={t("PlanningExecution:Stops")} className="min-h-0 flex-1 overflow-y-auto px-2 py-3" data-slot="planboard-stop-timeline">
       {showNow && position.kind === "before" && (
         <div role="listitem" className="flex min-h-10 items-stretch" data-slot="planboard-stop-now">
-          <span className={cn(TIME_COLUMN, "self-center text-sm font-semibold text-brand")}>{f.time(now)}</span>
+          <span className={cn(TIME_COLUMN, "self-center text-sm font-semibold text-brand-text")}>{f.time(now)}</span>
           <span className={RAIL_COLUMN} aria-hidden="true">
             <span className={cn(LINE, "top-1/2 bottom-0", lineClass(false))} />
             <span className={cn(NOW_DOT, "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2")} />
@@ -219,7 +219,7 @@ function dayOf(stop: TripStopDto, f: ReturnType<typeof useFormat>): string {
 
 function NowCaption({ label, delay, className }: { label: string; delay: ReactNode; className?: string }) {
   return (
-    <span className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 self-center px-3 text-label font-medium text-brand", className)}>
+    <span className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 self-center px-3 text-label font-medium text-brand-text", className)}>
       {label}
       {delay}
     </span>
@@ -248,7 +248,7 @@ function BetweenStops({ position, showNow, time, label, delay }: { position: Ext
         <span className={cn(LINE, "top-0", lineClass(true))} style={{ height: top }} />
       </span>
       <div className="absolute inset-x-0 flex -translate-y-1/2 items-center" style={{ top }}>
-        <span className={cn(TIME_COLUMN, "text-sm font-semibold text-brand")}>{time}</span>
+        <span className={cn(TIME_COLUMN, "text-sm font-semibold text-brand-text")}>{time}</span>
         <span className="flex w-6 shrink-0 justify-center" aria-hidden="true">
           <span className={NOW_DOT} />
         </span>
@@ -379,7 +379,7 @@ function StopRow({
 
         <div className={cn("mb-3 min-w-0 flex-1 rounded-lg px-3 py-1.5 transition-colors", selected ? "bg-brand-subtle" : "group-hover/stop:bg-muted")}>
           {isNow && (
-            <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-label font-medium text-brand" data-slot="planboard-stop-now">
+            <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-label font-medium text-brand-text" data-slot="planboard-stop-now">
               <span className="font-semibold tabular-nums">{nowText}</span>
               {nowLabel}
               {nowDelay}

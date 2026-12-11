@@ -229,7 +229,7 @@ function RulesView({ rules, signature }: { rules: ImportProfileRules; signature:
         </TableBody>
       </Table>
       <div className="grid gap-1">
-        <span className="text-label font-semibold text-brand">{t("Integrations:Signature")}</span>
+        <span className="text-label font-semibold text-brand-text">{t("Integrations:Signature")}</span>
         <p className="text-label text-muted-foreground">{t("Integrations:Signature.Hint")}</p>
         <ul className="flex flex-wrap gap-2">
           {signature.map((item) => (

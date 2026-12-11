@@ -71,7 +71,7 @@ function CommandMenuButton({ command, t, primary }: CmdProps & { primary: boolea
             type="button"
             disabled={isDisabled}
             className={cn(
-              "inline-flex items-center gap-1.5 m-[5px] bg-transparent px-3 py-1 text-sm text-brand hover:bg-brand/20 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "inline-flex items-center gap-1.5 m-[5px] bg-transparent px-3 py-1 text-sm text-brand-text hover:bg-brand/20 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               isDisabled && "cursor-default opacity-50",
             )}
           />
@@ -110,7 +110,7 @@ function PrimaryActionButton({ command, t }: CmdProps) {
           <button
             type="button"
             className={cn(
-              "inline-flex items-center gap-1.5 m-[5px] bg-transparent px-3 py-1 text-sm text-brand hover:bg-brand/20 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "inline-flex items-center gap-1.5 m-[5px] bg-transparent px-3 py-1 text-sm text-brand-text hover:bg-brand/20 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               isDisabled && "cursor-default opacity-50",
             )}
             aria-disabled={isDisabled || undefined}
@@ -143,7 +143,7 @@ function SecondaryActionButton({ command, t }: CmdProps) {
           <button
             type="button"
             className={cn(
-              "inline-flex items-center gap-1.5 m-[5px] bg-transparent px-3 py-1 text-sm text-brand hover:bg-brand/20 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "inline-flex items-center gap-1.5 m-[5px] bg-transparent px-3 py-1 text-sm text-brand-text hover:bg-brand/20 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               isDisabled && "cursor-default opacity-50",
             )}
             aria-disabled={isDisabled || undefined}
@@ -176,7 +176,7 @@ function OverflowMenuButton({ actions, t }: OverflowMenuProps) {
           <button
             ref={triggerRef}
             type="button"
-            className="inline-flex items-center gap-1 m-[5px] bg-transparent px-3 py-1 text-sm text-brand hover:bg-brand/20 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex items-center gap-1 m-[5px] bg-transparent px-3 py-1 text-sm text-brand-text hover:bg-brand/20 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={t("Shell:CommandBarMoreLabel")}
           />
         }
@@ -312,7 +312,7 @@ function AppCommandBarNewStyle({ commands, selectionCount, className, trailing, 
             type: "button" as const,
             className: cn(
               "inline-flex items-center gap-1.5 m-[5px] bg-transparent px-3 py-1 text-sm hover:bg-brand/20 hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              command.variant === "destructive" ? "text-destructive" : "text-brand",
+              command.variant === "destructive" ? "text-destructive" : "text-brand-text",
               isDisabled && "cursor-default opacity-50",
             ),
             "aria-disabled": isDisabled || undefined,

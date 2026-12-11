@@ -20,7 +20,7 @@ describe("FormSection", () => {
     const section = screen.getByRole("region", { name: "Customer" });
     expect(section.className).toContain("bg-surface-section");
     expect(section.className).toContain("border-border-section");
-    expect(screen.getByRole("heading", { level: 3, name: "Customer" }).className).toContain("text-brand");
+    expect(screen.getByRole("heading", { level: 3, name: "Customer" }).className).toContain("text-brand-text");
     expect(screen.getByRole("textbox", { name: "Name" })).toBeInTheDocument();
   });
 
@@ -42,7 +42,7 @@ describe("FormSection", () => {
     render(<FormSection title="Customer">x</FormSection>);
     const heading = screen.getByRole("heading", { level: 3 });
     expect(captionClasses).toContain("text-label");
-    expect(captionClasses).toContain("text-brand");
+    expect(captionClasses).toContain("text-brand-text");
     for (const cls of captionClasses) expect(heading, cls).toHaveClass(cls);
   });
 

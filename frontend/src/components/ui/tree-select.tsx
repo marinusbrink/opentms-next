@@ -163,7 +163,7 @@ export function TreeSelect({
               onClick={() => choose(node.id)}
               className={cn(
                 "flex min-w-0 flex-1 items-center rounded px-2 py-1.5 text-left text-sm hover:bg-muted",
-                isSelected && "bg-brand-subtle font-medium text-brand",
+                isSelected && "bg-brand-subtle font-medium text-brand-text",
                 isDisabled && "cursor-default opacity-50 hover:bg-transparent",
               )}
             >
@@ -244,7 +244,7 @@ export function TreeSelect({
                 onClick={() => choose(null)}
                 className={cn(
                   "flex w-full items-center rounded px-2 py-1.5 text-left text-sm text-muted-foreground hover:bg-muted",
-                  value == null && "bg-brand-subtle font-medium text-brand",
+                  value == null && "bg-brand-subtle font-medium text-brand-text",
                 )}
               >
                 {noneLabel}

@@ -134,12 +134,12 @@ export function UserMenu() {
             <Button
               variant="ghost"
               aria-label={t("Shell:SignedInAs")}
-              className="group h-12 gap-2 rounded-none px-3 text-white hover:bg-white/15 hover:text-white data-[popup-open]:bg-white/15 data-[popup-open]:text-white aria-expanded:bg-white/15 aria-expanded:text-white"
+              className="group h-12 gap-2 rounded-none px-3 text-app-bar-foreground hover:bg-app-bar-foreground/10 hover:text-app-bar-foreground data-[popup-open]:bg-app-bar-foreground/10 data-[popup-open]:text-app-bar-foreground aria-expanded:bg-app-bar-foreground/10 aria-expanded:text-app-bar-foreground"
             >
               <span className="hidden max-w-40 truncate text-xs font-medium sm:inline">{resolvedTenantName}</span>
-              <Avatar className="size-8 ring-2 ring-white/30 transition-shadow group-hover:ring-white/60">
+              <Avatar className="size-8 ring-2 ring-brand/30 transition-shadow group-hover:ring-brand/60">
                 {pictureUrl && <AvatarImage src={pictureUrl} alt="" />}
-                <AvatarFallback className="bg-white/20 text-xs font-semibold text-white">{initials}</AvatarFallback>
+                <AvatarFallback className="bg-brand text-xs font-semibold text-brand-foreground">{initials}</AvatarFallback>
               </Avatar>
               <ChevronDown className="hidden size-3.5 opacity-70 transition-transform group-data-[popup-open]:rotate-180 sm:block" />
             </Button>
@@ -204,7 +204,7 @@ export function UserMenu() {
                         disabled={switchAccount.isPending}
                         onClick={() => void switchTo(account)}
                       >
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-subtle text-xs font-semibold text-brand">
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-subtle text-xs font-semibold text-brand-text">
                           {monogramOf(accountName(account))}
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col">
@@ -330,7 +330,7 @@ function MenuAction({
       <span
         className={cn(
           "flex size-8 shrink-0 items-center justify-center rounded-md transition-colors",
-          accent ? "bg-brand-subtle text-brand" : "bg-muted text-muted-foreground group-focus/dropdown-menu-item:text-foreground",
+          accent ? "bg-brand-subtle text-brand-text" : "bg-muted text-muted-foreground group-focus/dropdown-menu-item:text-foreground",
         )}
       >
         <Icon className="size-4" />

@@ -394,7 +394,7 @@ function RibbonButton({ command, t }: { command: RibbonCommand; t: (key: string)
         isDisabled && "cursor-default opacity-50 hover:border-border hover:bg-background",
       )}
     >
-      {Icon && <Icon className={cn("size-7", isDestructive ? "text-destructive" : "text-brand")} aria-hidden="true" />}
+      {Icon && <Icon className={cn("size-7", isDestructive ? "text-destructive" : "text-brand-text")} aria-hidden="true" />}
       <span className="whitespace-nowrap">{t(command.labelKey)}</span>
     </button>
   );

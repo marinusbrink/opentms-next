@@ -118,7 +118,7 @@ function TagGroup({
         aria-label={`${expanded ? t("Collapse") : t("Expand")} ${group.label ?? ""}`}
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center gap-1 rounded-md px-1 py-1 text-label font-semibold text-brand outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="flex w-full items-center gap-1 rounded-md px-1 py-1 text-label font-semibold text-brand-text outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         {expanded ? <ChevronDown aria-hidden className="size-4 shrink-0" /> : <ChevronRight aria-hidden className="size-4 shrink-0" />}
         <span className="min-w-0 flex-1 truncate text-left">{group.label}</span>

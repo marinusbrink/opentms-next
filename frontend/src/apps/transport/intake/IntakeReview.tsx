@@ -206,7 +206,7 @@ export function IntakeReview({ detail, base, overrides, onOverride, picks, onPic
                 const role = stop.role != null ? intakeEnumLabel(t, "IntakeStopRole", INTAKE_STOP_ROLES, stop.role) : t("Orders:IntakeStopN").replace("{0}", String(stopIndex + 1));
                 return (
                   <section key={stopIndex} className="grid gap-3 rounded-lg border border-border-section p-3" aria-label={role} data-stop={`${lineIndex}-${stopIndex}`}>
-                    <h4 className="text-label font-semibold text-brand">{role}</h4>
+                    <h4 className="text-label font-semibold text-brand-text">{role}</h4>
                     <div className="grid grid-cols-2 gap-3">
                       {resolved(addressPath, t("Orders:IntakeField.address"), addressText, (value, onChange) => (
                         <AddressPicker

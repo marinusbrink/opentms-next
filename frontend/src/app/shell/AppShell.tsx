@@ -13,10 +13,12 @@ import { toast } from "sonner";
 import { useL } from "@/lib/i18n/LocalizationProvider";
 import { FullScreenSpinner } from "@/app/shell/FullScreenSpinner";
 import { Toaster } from "@/components/ui/sonner";
+import { Pane } from "@/components/ui/pane";
 
-/* The authenticated Office-style shell: slim top app bar with the waffle launcher
- * top-left, the current app's name in the bar, and the user/tenant menu on the
- * right. Every app view renders inside this layout. */
+/* The authenticated office-suite shell (D-37, "fresh"): the app bar with the waffle launcher top-left, the current
+ * app's name and the user/tenant menu on the right; the nav pane on the canvas; the view in a white pane floating on
+ * the canvas (UI-TOK-010). The app bar is part of the canvas, or filled with the second house colour when the company
+ * chose the solid style (applyTenantTheme sets data-app-bar). Every app view renders inside this layout. */
 export function AppShell() {
   const auth = useAuth();
   const { t } = useL();
@@ -50,17 +52,17 @@ export function AppShell() {
   return (
     /* Pinned to the viewport: the nav pane and the view scroll on their own, never the page (a long nav tree used to
      * put the page's scrollbar at the window edge). */
-    <div className="flex h-dvh flex-col overflow-hidden bg-surface-page">
-      <header className="flex h-12 items-center bg-brand text-brand-foreground shadow-sm">
+    <div className="flex h-dvh flex-col overflow-hidden bg-surface-canvas">
+      <header className="flex h-app-bar shrink-0 items-center bg-app-bar text-app-bar-foreground">
         <WaffleLauncher />
         <div className="flex items-baseline gap-3 pl-1">
           <span className="text-sm font-bold tracking-wide">{t("AppName")}</span>
           {activeApp && (
             <>
-              <span aria-hidden className="text-brand-foreground/40">
+              <span aria-hidden className="text-app-bar-muted">
                 |
               </span>
-              <span className="text-sm">{t(activeApp.nameKey)}</span>
+              <span className="text-sm text-app-bar-muted">{t(activeApp.nameKey)}</span>
             </>
           )}
         </div>
@@ -76,16 +78,16 @@ export function AppShell() {
             collapsed={navCollapsed}
             onToggleCollapsed={() => setNavCollapsed((v) => !v)}
           />
-          <main className="min-h-0 min-w-0 flex-1 overflow-y-auto">
-            {content}
+          <main className="flex min-h-0 min-w-0 flex-1 flex-col pr-pane pb-pane">
+            <Pane className="min-h-0 flex-1 overflow-y-auto">{content}</Pane>
           </main>
         </div>
       ) : (
         /* Same row wrapper as above: a stretched flex item has a definite height, so a full-width
          * view's h-full (a grid filling the page) resolves. */
         <div className="flex min-h-0 flex-1">
-          <main className="min-h-0 min-w-0 flex-1 overflow-y-auto">
-            {content}
+          <main className="flex min-h-0 min-w-0 flex-1 flex-col px-pane pb-pane">
+            <Pane className="min-h-0 flex-1 overflow-y-auto">{content}</Pane>
           </main>
         </div>
       )}

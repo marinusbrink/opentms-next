@@ -35,7 +35,7 @@ export function WaffleLauncher() {
             variant="ghost"
             size="icon"
             aria-label={t("Shell:AppLauncher")}
-            className="size-12 rounded-none text-white hover:bg-white/15 hover:text-white"
+            className="size-12 rounded-none text-app-bar-foreground hover:bg-app-bar-foreground/10 hover:text-app-bar-foreground"
           >
             <Grip className="size-5" />
           </Button>

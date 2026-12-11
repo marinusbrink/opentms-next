@@ -19,6 +19,7 @@ These are binding UI rules for the OpenTMS Next front-end (Vite + React + TypeSc
 | A multi-step batch operation (wizard) | tokens, [wizard](wizard.md), [dialog](dialog.md), [feedback](feedback.md) |
 | Showing dates, numbers, amounts, units | [format](format.md) |
 | Any button, menu item or command | [actions](actions.md), [permissions](permissions.md) |
+| A screen that shows agent work, or any LOS screen | tokens, [agents](agents.md), [page](page.md), [actions](actions.md) |
 | Planboard, maps, Gantt, dashboards, portals | [bespoke](bespoke.md) first; it says which general files still apply |
 | Reviewing a UI PR | all files whose topic the diff touches; the **Check** lines are your checklist |
 
@@ -49,5 +50,8 @@ Several rules name OpenTMS library components that **do not exist yet** (marked 
 | `useIsGranted()` (`lib/auth/permissions`) | permissions.md | all permission checks |
 | `useOpenRecord()` | dialog.md | open a record dialog from anywhere |
 | `Wizard`, `TaskList` | wizard.md | batch operations |
+| `Pane`, `PaneHeader`, `ReadingPane` | tokens.md (UI-TOK-010), page.md | the shell panes, the list pane header with pivots, the reading pane |
+| `AgentMark`, `AgentAvatar`, `AgentNote` | agents.md | marking and explaining agent work |
+| `DecisionView`, `AutonomyLadder` | agents.md | the LOS decision and the autonomy ladder |
 
 Components flagged **GAP** in the component map need a human library choice first. If your task needs one, report it; don't pick a library.

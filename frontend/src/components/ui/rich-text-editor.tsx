@@ -170,7 +170,7 @@ function ToolButton({
             /* Keep the editor's selection: the command runs on it. */
             onMouseDown={(e) => e.preventDefault()}
             onClick={onClick}
-            className="aria-pressed:bg-brand-subtle aria-pressed:text-brand"
+            className="aria-pressed:bg-brand-subtle aria-pressed:text-brand-text"
           />
         }
       >
@@ -225,7 +225,7 @@ function LinkButton({ editor, active, disabled, idPrefix }: { editor: Editor; ac
                   aria-pressed={active}
                   disabled={disabled}
                   onMouseDown={(e) => e.preventDefault()}
-                  className="aria-pressed:bg-brand-subtle aria-pressed:text-brand"
+                  className="aria-pressed:bg-brand-subtle aria-pressed:text-brand-text"
                 />
               }
             />
