@@ -23,7 +23,7 @@ interface FormFieldProps {
 ```ts
 interface FormSectionProps { title: string; children: ReactNode; className?: string }
 // renders: <section class="rounded-lg border border-border-section bg-surface-section p-4">
-//            <h3 class="mb-3 text-label font-semibold text-brand">{title}</h3> …
+//            <h3 class="mb-3 text-label font-semibold text-brand-text">{title}</h3> …
 ```
 
 ---

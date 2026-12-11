@@ -27,9 +27,16 @@ The rules are based on what the Angular app does. Where a rule **changes** user-
 | A15 | Lookup search starts at 2 characters with a 250ms debounce | 3 characters and 200ms (base); no limits in clones | UI-LOOK-002 | D-30 | slightly |
 | A16 | Toasts bottom right | top right | UI-FB-001 | D-33 | yes |
 | A17 | Denser grids (36px rows) and 32px controls | 42px rows, 36px controls | tokens.md §7 | D-04 | yes; **validate with 2–3 planners** |
-| A18 | Brand colour no longer used for primary buttons | `.btn-primary` forced to the brand colour | UI-TOK-002 | D-01 / design #21 | slightly |
+| A18 | ~~Brand colour no longer used for primary buttons~~ **Reversed 2026-12-11:** the house colour is the primary colour again, with a computed foreground (A25) | `.btn-primary` forced to the brand colour | UI-TOK-002 | D-01 D | no (same as the old app) |
 | A19 | A plain header on small action and confirm dialogs | brand bar on every dialog | UI-DLG-005 | D-05 | slightly |
 | A20 | Context-menu row actions also available in the command bar | delete only via right-click | UI-GRID-008 | D-09 | yes, positively |
+| A21 | Selected rows are tinted (`brand-subtle`) with normal text, not a brand fill with white text | brand fill, white text (2:1 on orange) | UI-TOK-002, tokens.md §11 | D-01 D (was B1) | yes |
+| A22 | Text and foreground colours on house colours are computed for contrast | white on every brand colour | UI-TOK-002/003 | D-36 (was B2) | yes, on light house colours |
+| A23 | The list pane has a title, a count and presets as pivots | no page titles; presets in the side nav | UI-PAGE-002, UI-PAGE-004 | D-07 C | yes |
+| A24 | A reading pane shows the selected record next to operational lists | open the record to see anything | UI-PAGE-007 | D-37 | yes, positively |
+| A25 | Primary buttons in the house colour | (old app: same, without the contrast fix) | UI-TOK-002 | D-01 D, D-36 | no |
+| A26 | The office-suite shell: canvas, floating panes, app bar with search and an Agents button | Metronic header and side nav | UI-TOK-010, page.md | D-37 | yes; **mention in release notes** |
+| A27 | Agent work is marked and explained (spark mark, agent notes) | (no agents) | agents.md | D-38 | yes |
 
 ## B. Ideas, not rules
 
@@ -37,8 +44,8 @@ These came up during the inventory. Each needs a design decision before any agen
 
 | # | Idea | Why | Evidence |
 |---|---|---|---|
-| B1 | **Tinted selected rows** (`--brand-subtle`) instead of a brand fill with white text | White on a light tenant colour (orange `#FBA91A`) fails WCAG contrast: about 2:1 | tokens.md §1; D-01 |
-| B2 | **A contrast check for tenant brand colours**: when an admin picks `CustomColor`, warn if white text on it is below 4.5:1, and derive `--brand-foreground` automatically (white or black) | The same contrast issue for header bars | design #21 (4.6:1 check for blue only) |
+| B1 | *Accepted 2026-12-11 as A21.* **Tinted selected rows** (`--brand-subtle`) instead of a brand fill with white text | White on a light tenant colour (orange `#FBA91A`) fails WCAG contrast: about 2:1 | tokens.md §1; D-01 |
+| B2 | *Accepted 2026-12-11 as A22 (computed, no warning needed).* **A contrast check for tenant brand colours**: when an admin picks `CustomColor`, warn if white text on it is below 4.5:1, and derive `--brand-foreground` automatically (white or black) | The same contrast issue for header bars | design #21 (4.6:1 check for blue only) |
 | B3 | **Ctrl/Cmd+S saves** the open editor | Power users in data entry; no evidence of demand in the old app | inventory §10 (no shortcuts) |
 | B4 | **Use the user's timezone setting** for display (D-24 still open) | Planners in other timezones see browser-local times today | inventory §8.1 |
 | B5 | **Dark mode**: tokens are defined for it, but no switch exists | Night-shift planners | §13 (dark variant defined, never enabled) |

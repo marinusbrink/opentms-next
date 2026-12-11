@@ -60,17 +60,12 @@ Each was internally consistent, but together they produced, for example:
 
 **For reviewers:** when you see a second way to do something, it is a defect, not a style.
 
-### 4. The tenant's colour is identity, not decoration
-**What the old app did:** each tenant chose a theme colour (orange, red, green, blue or custom). It colours exactly the things that say "this is my OpenTMS":
-- the record header bar
-- the active tab
-- selected rows
-- section captions
-- command icons
+### 4. The company's house colours, everywhere it counts
+**What the old app did:** each tenant chose a theme colour (orange, red, green, blue or custom). It coloured the record header bar, the active tab, selected rows, section captions and command icons, and it was forced onto primary buttons with white text, which failed contrast on orange.
 
-**What we keep:** we keep this mechanism with a single variable (`--brand`).
+**What we do now (D-36, 2026-12-11):** a company sets one or two **house colours** and OpenTMS looks like theirs: the primary buttons, the active nav item, tabs and pivots, the editor header bar and the selection all carry the main colour; the second colour can fill the app bar. Every other shade is derived, and the text colour on top of a house colour (white or near-black) is computed, so any colour stays readable. Selected rows get a light tint of the house colour with normal text.
 
-**What we change:** we stop using the brand colour for primary buttons. A near-black primary button reads as "action" in every tenant colour, and an orange or light-green button with white text does not pass contrast.
+**What stays fixed:** status colours (tenant data, D-02), the flag colours, and the agent colour, so that a delayed order or a decision by an agent looks the same in every company.
 
 ### 5. Say what happens, once, where the user is looking
 - **Buttons are verbs.** "Delete", "Merge", "Generate invoices", never "Ok".
@@ -194,24 +189,28 @@ The old app asked "Confirm / Are you sure? / Ok". Users clicked Ok without readi
 
 | Token | Used for | Never for |
 |---|---|---|
-| `brand` (the tenant's colour) | record header bar, active tab, selected row, section caption, active nav, command icons | buttons, text on white backgrounds for long passages |
-| `primary` (near-black) | the one primary button | backgrounds |
+| `brand` (main house colour) = `primary` | primary buttons, active nav indicator, active tab and pivot, selection indicator, editor header bar, focus ring | long text, row fills |
+| `brand-text` (house colour, darkened for reading) | links, record numbers, section captions | backgrounds |
+| `brand-accent` (second house colour) | the app bar in solid style, the logo tile | buttons |
+| `brand-subtle` | selected rows, active nav item, hover | text |
+| `surface-canvas` / `surface-pane` | the shell background / the panes that hold content | |
+| `agent` | the spark mark and agent notes | anything that is not agent work |
 | `destructive` | destructive buttons, errors, invalid fields | warnings |
 | `tone-*` | badges, warnings, status fallbacks | buttons |
 | tenant status colours | order / task / file state badges | anything else |
 | `flag-*` | the 8 user flag colours | anything else |
-| `surface-page` / `surface-section` | page and toolbar background / form section cards | |
+| `surface-section` | form section cards in dialogs | |
 
 ## Typography
 
-**One typeface: Geist** (Geist Variable, installed from npm). It is used for everything: labels, data, numbers, titles.
+**One typeface: Inter** (Inter Variable, installed from npm; D-03 revised 2026-12-11, it replaced Geist for clarity). It is used for everything: labels, data, numbers, titles.
 
 **Why not keep the old fonts?** Users of the old app never saw one consistent font:
 - Metronic chrome rendered in **Poppins**;
 - the screens they actually work in (Material form fields, dialogs and every ag-grid) rendered in the **operating system's font** (Segoe UI on Windows);
 - the redesigned islands added **DM Sans** and **JetBrains Mono**.
 
-Matching "the old font" would mean picking one of four. Geist is a neutral sans-serif in the same style as those system fonts, so text density stays close to what users see today. It was already the new app's choice (decision D-03).
+Matching "the old font" would mean picking one of four. Inter is a neutral sans-serif in the same style as those system fonts, drawn for screens with a tall x-height, so text density stays close to what users see today. It was already the new app's choice (decision D-03).
 
 **The scale:** the old app had 70 different font sizes in practice, which clustered on a handful of steps. Those steps are kept:
 
@@ -219,14 +218,14 @@ Matching "the old font" would mean picking one of four. Geist is a neutral sans-
 |---|---|---|---|
 | Body text, field values, buttons | 14px / 400 (buttons 500) | `text-sm` | Acme Transport BV |
 | Field labels, captions, hints, grid footer | 12px / 500 | `text-label` | Licence plate * |
-| Section caption in a dialog | 12px / 600, brand colour | `text-label font-semibold text-brand` | **Customer** |
+| Section caption in a dialog | 12px / 600, brand colour | `text-label font-semibold text-brand-text` | **Customer** |
 | Grid cells and headers | 13px | `--grid-font-size` | 12-ABC-3 |
 | Dialog title (in the brand bar) | 15px / 600 | `text-title font-semibold` | **Invoice 2026-000123** |
 | Rare headings (KPI tiles, empty-state titles) | 16 to 20px / 600 | `text-base` to `text-xl` | 1.284 orders |
 
 There is no 11px text. The old app's 11px badges become 12px, for legibility.
 
-**Aligned figures without a second font.** The price-list redesign switched to a monospace font so that prices line up in a column. The new app gets the same effect with **tabular figures** (`tabular-nums`): every digit takes the same width, in Geist itself.
+**Aligned figures without a second font.** The price-list redesign switched to a monospace font so that prices line up in a column. The new app gets the same effect with **tabular figures** (`tabular-nums`): every digit takes the same width, in Inter itself.
 
 ```
 proportional   1.111,10        tabular   1.111,10
@@ -239,7 +238,7 @@ Grid number, amount and date cells, totals blocks and numeric inputs do this aut
 
 ## What this guide does not cover
 
-- **The shell:** header, app launcher, nav pane. It is built separately.
+- **The shell's code:** the app bar, app launcher and nav pane are built separately. Their look is in tokens.md §12 and UI-TOK-010: an office suite, fresh (D-37), with content in white panes on a lightly tinted canvas. Sketches: the design canvas *OpenTMS style options* (https://claude.ai/artifact/86tYHZLz73Qn2vCWf8V3Yh).
 - **The bespoke screens:** planboard, Gantt, maps, dashboards, portals' special pages. Each needs its own design; [ui-rules/bespoke.md](ui-rules/bespoke.md) lists which general rules still apply to them.
 - **Components without a library choice yet:** [component-map.md](component-map.md) §4. These are the date picker, the entity lookup's infinite list, tree select, wizard, upload, charts, rich text, PDF viewer, signature, docking and Gantt.
 

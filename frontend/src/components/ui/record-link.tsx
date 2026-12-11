@@ -16,7 +16,7 @@ export interface RecordLinkProps {
  * router, so the browser's Back returns to where the user came from. */
 export function RecordLink({ to, search, className, children }: RecordLinkProps) {
   return (
-    <Link to={to} search={search} className={cn("text-brand hover:underline", className)}>
+    <Link to={to} search={search} className={cn("text-brand-text hover:underline", className)}>
       {children}
     </Link>
   );

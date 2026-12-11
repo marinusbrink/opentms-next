@@ -202,3 +202,19 @@ describe("WaffleLauncher – app features", () => {
     expect(tileNames()).not.toContain("App:Administration");
   });
 });
+
+describe("WaffleLauncher – Find apps", () => {
+  it("filters the tiles by name and says so when nothing matches", () => {
+    tenantId = "t-1";
+    render(<WaffleLauncher />);
+    openLauncher();
+    const search = screen.getByRole("searchbox", { name: "Shell:FindApps" });
+
+    fireEvent.change(search, { target: { value: "dashb" } });
+    expect(tileNames()).toEqual(["App:Dashboard"]);
+
+    fireEvent.change(search, { target: { value: "zzz" } });
+    expect(tileNames()).toEqual([]);
+    expect(screen.getByText("Shell:NoAppsFound")).toBeTruthy();
+  });
+});

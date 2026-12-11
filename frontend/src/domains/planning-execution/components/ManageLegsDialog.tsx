@@ -264,7 +264,7 @@ function LegEndFields({
 
   return (
     <section className="grid grid-cols-2 content-start gap-x-4 gap-y-3" aria-label={t(side === "origin" ? "PlanningExecution:Origin" : "PlanningExecution:Destination")}>
-      <h4 className="col-span-2 text-label font-semibold text-brand">{t(side === "origin" ? "PlanningExecution:Origin" : "PlanningExecution:Destination")}</h4>
+      <h4 className="col-span-2 text-label font-semibold text-brand-text">{t(side === "origin" ? "PlanningExecution:Origin" : "PlanningExecution:Destination")}</h4>
       <FormField label={t("PlanningExecution:Date")} htmlFor={id("date")} required error={missing("plannedDate") ? required : undefined} floating="always">
         <DatePicker id={id("date")} value={end.plannedDate} onChange={(next) => patch({ plannedDate: next })} required disabled={readOnly} />
       </FormField>

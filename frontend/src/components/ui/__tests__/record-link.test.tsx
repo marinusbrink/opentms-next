@@ -54,7 +54,7 @@ describe("RecordLink", () => {
     );
 
     const className = screen.getByRole("link", { name: "TO-1" }).className;
-    expect(className).toContain("text-brand");
+    expect(className).toContain("text-brand-text");
     expect(className).toContain("hover:underline");
     expect(className).toContain("font-medium");
   });

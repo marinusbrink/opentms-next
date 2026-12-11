@@ -202,7 +202,7 @@ describe("AppCommandBar", () => {
     render(<AppCommandBar commands={[delCmd]} selectionCount={1} />);
     const btn = screen.getByRole("button", { name: /Test:Delete/ });
     expect(btn.className).toContain("text-destructive");
-    expect(btn.className).not.toContain("text-brand");
+    expect(btn.className).not.toContain("text-brand-text");
   });
 
   it("selection-gated action onClick not called when aria-disabled", () => {
@@ -369,17 +369,17 @@ describe("AppCommandBar", () => {
     const cmd = makeCommand({ id: "act", labelKey: "Test:Action" });
     const { container } = render(<AppCommandBar commands={[cmd]} />);
     const bar = container.firstElementChild!;
-    expect(bar.className).toContain("border-b-2");
+    expect(bar.className).toContain("border-b");
     expect(bar.className).toContain("border-b-border");
-    expect(bar.className).toContain("bg-surface-page");
+    expect(bar.className).toContain("bg-surface-pane");
     expect(bar.className).not.toMatch(/#[0-9a-fA-F]{3,8}/);
   });
 
-  it("primary button has text-brand class", () => {
+  it("primary button has text-brand-text class", () => {
     const cmd = makeCommand({ id: "new", labelKey: "Test:Primary", isPrimary: true });
     render(<AppCommandBar commands={[cmd]} />);
     const btn = screen.getAllByRole("button").find((b) => b.textContent?.includes("Test:Primary"));
-    expect(btn!.className).toContain("text-brand");
+    expect(btn!.className).toContain("text-brand-text");
   });
 
   it("primary button has hover:bg-brand/20 class", () => {
@@ -397,12 +397,12 @@ describe("AppCommandBar", () => {
     expect(btn!.className).not.toContain("bg-white");
   });
 
-  it("secondary button has text-brand class", () => {
+  it("secondary button has text-brand-text class", () => {
     const cmd = makeCommand({ id: "act", labelKey: "Test:Action" });
     render(<AppCommandBar commands={[cmd]} />);
     const btns = screen.getAllByRole("button");
     const actionBtn = btns.find((b) => b.textContent?.includes("Test:Action") && !b.getAttribute("aria-label"));
-    expect(actionBtn!.className).toContain("text-brand");
+    expect(actionBtn!.className).toContain("text-brand-text");
   });
 
   it("secondary button has hover:bg-brand/20 class", () => {
@@ -429,20 +429,20 @@ describe("AppCommandBar", () => {
     expect(trigger.className).toContain("py-1");
   });
 
-  it("overflow trigger button has text-brand and hover:bg-brand/20", () => {
+  it("overflow trigger button has text-brand-text and hover:bg-brand/20", () => {
     mockROWidth = 0;
     const cmd = makeCommand({ id: "a", labelKey: "Test:ActionA" });
     render(<AppCommandBar commands={[cmd]} />);
     const trigger = screen.getByRole("button", { name: "Shell:CommandBarMoreLabel" });
-    expect(trigger.className).toContain("text-brand");
+    expect(trigger.className).toContain("text-brand-text");
     expect(trigger.className).toContain("hover:bg-brand/20");
   });
 
-  it("non-destructive selection-gated button has text-brand class", () => {
+  it("non-destructive selection-gated button has text-brand-text class", () => {
     const delCmd = makeCommand({ id: "del", labelKey: "Test:Delete", requiresSelection: true });
     render(<AppCommandBar commands={[delCmd]} selectionCount={1} />);
     const btn = screen.getByRole("button", { name: /Test:Delete/ });
-    expect(btn.className).toContain("text-brand");
+    expect(btn.className).toContain("text-brand-text");
   });
 
   it("non-destructive selection-gated button has hover:bg-brand/20 class", () => {

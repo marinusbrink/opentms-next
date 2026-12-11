@@ -83,8 +83,8 @@ function NavEntry({ view, collapsed, onToggleCollapsed }: NavEntryProps) {
   const iconRailClassName = cn(
     "flex w-full items-center justify-center rounded-md py-2 transition-colors",
     isActive
-      ? "bg-brand text-brand-foreground"
-      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+      ? "relative bg-surface-pane font-medium text-foreground shadow-xs before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-brand [&_svg]:text-brand-text"
+      : "text-muted-foreground hover:bg-surface-pane/70 hover:text-foreground",
   );
 
   const entryContent = collapsed ? (
@@ -152,8 +152,8 @@ function NavEntry({ view, collapsed, onToggleCollapsed }: NavEntryProps) {
                   className={cn(
                     "flex w-full items-center gap-3 rounded-md py-2 pl-3 pr-2 text-sm transition-colors",
                     isActive
-                      ? "bg-brand text-brand-foreground font-medium"
-                      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+                      ? "relative bg-surface-pane font-medium text-foreground shadow-xs before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-brand [&_svg]:text-brand-text"
+                      : "text-muted-foreground hover:bg-surface-pane/70 hover:text-foreground",
                   )}
                 >
                   <Icon size={24} className="shrink-0" />
@@ -200,8 +200,8 @@ export function AppNavPane({ app, collapsed, onToggleCollapsed }: AppNavPaneProp
     <nav
       aria-label={`${appName} navigation`}
       className={cn(
-        "flex min-h-0 flex-col border-r bg-surface-page py-2 transition-[width]",
-        effectiveCollapsed ? "w-14" : "w-[250px]",
+        "flex min-h-0 flex-col py-2 transition-[width]",
+        effectiveCollapsed ? "w-14" : "w-nav-pane",
       )}
     >
       <div className={cn("mb-1 px-1", effectiveCollapsed && "flex justify-center")}>

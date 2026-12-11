@@ -18,32 +18,30 @@ Feature code uses only token utilities (`bg-brand`, `text-muted-foreground`, `bo
 <div className="rounded-[10px] border border-[rgba(0,0,0,.06)] bg-[#fafafb] p-[15px]" />
 ```
 
-### UI-TOK-002 · MUST · The brand colour is identity, not the primary button
-Use `brand` for:
+### UI-TOK-002 · MUST · The house colour is the primary colour; brand text uses `brand-text`
+`--primary` is the main house colour (`--brand`), so the default `Button` variant is the house colour with the computed `--brand-foreground`. Use the house colour for:
+- the one primary button per surface (`<Button>`, default variant)
+- the active nav item's indicator, the active tab or pivot underline, the selection indicator
 - the entity-editor header bar
-- the active tab indicator
-- the active nav item
-- grid row selection
-- section captions
-- command icons
-- links
+- the focus ring
 
-Never use it for `Button` fills. Buttons use the shadcn variants (`default` = `primary`).
-- **Check:** no `bg-brand` on a `<Button>` or `buttonVariants`. No `--primary` redefined to the brand.
-- **Evidence:** inventory §1.1 (brand roles, 485 uses); design #21; D-01.
+Text in the house colour on a white or canvas background uses `text-brand-text`, never `text-brand`: a light house colour (orange, yellow, light green) is unreadable as text, and `--brand-text` is darkened to 4.5:1. Selected rows use the `brand-subtle` tint with normal text, never a brand fill.
+- **Check:** no `bg-brand` on a `<Button>` or `buttonVariants` (use the default variant); no `text-brand` outside a `bg-brand-*` surface; no `bg-brand` on rows or list items.
+- **Evidence:** D-01 (revised 2026-12-11), D-36; proposals A21, A22, A25.
 
 ```tsx
 // ✅
 <Button onClick={save}>{t("Save")}</Button>
-<h3 className="text-label font-semibold text-brand">{t("Customer")}</h3>
+<a className="text-brand-text hover:underline">{order.number}</a>
 // ❌
 <Button className="bg-brand text-white">{t("Save")}</Button>
+<span className="text-brand">{order.number}</span>
 ```
 
-### UI-TOK-003 · MUST · The brand colour is tenant-specific: never hard-code it
-Only `applyTenantTheme()` sets `--brand`. Code never assumes a particular brand hue: no "orange" or "blue" in names, no fixed brand-coloured images or SVG fills. Contrast-sensitive text on brand surfaces uses `text-brand-foreground`.
-- **Check:** grep for `#0F6CBD`, `#fba91a`, `#FBA91A` outside `src/styles/` and `applyTenantTheme`. SVG icons use `currentColor`.
-- **Evidence:** inventory §1.1 (5 themes + custom colour; the hard-coded orange broke tenant theming in 9 files); D-01.
+### UI-TOK-003 · MUST · House colours are company-specific: never hard-code them
+Only `applyTenantTheme()` sets `--brand`, `--brand-accent`, `--brand-foreground`, `--brand-accent-foreground`, `--brand-text` and the `data-app-bar` attribute. Code never assumes a particular hue: no "orange", "blue" or "petrol" in names, no fixed brand-coloured images or SVG fills, and no contrast decision of its own (the computed foregrounds make it). The default office blue `#0F6CBD` is a fallback, not a design constant.
+- **Check:** grep for `#0F6CBD`, `#fba91a`, `#FBA91A` outside `src/styles/` and `applyTenantTheme`. SVG icons use `currentColor`. Text on `bg-brand` uses `text-brand-foreground`; on `bg-brand-accent`, `text-brand-accent-foreground`.
+- **Evidence:** inventory §1.1 (5 themes + custom colour; the hard-coded orange broke tenant theming in 9 files); D-01, D-36.
 
 ### UI-TOK-004 · MUST · The AG Grid theme comes from tokens
 Grids get their theme through `opentmsGridTheme()` (the AG Theming API with token-based params). Never import `ag-theme-*.css` and never set `rowHeight`, `headerHeight` or colours per grid.
@@ -73,6 +71,7 @@ The type scale:
 | body | `text-sm` |
 | labels, captions, hints, footers | `text-label` |
 | dialog title | `text-title font-semibold` |
+| list and reading pane title | `text-pane-title font-semibold` |
 | rare headings | `text-base` / `text-lg` |
 
 Weights: `font-medium` for labels and buttons, `font-semibold` for captions and titles. There is no `text-[11px]`, no `text-xs` for body text, and no `font-bold` on body text.
@@ -93,8 +92,8 @@ Use spacing steps 1, 2, 3, 4, 6 (4, 8, 12, 16, 24px):
 - **Check:** spacing classes outside {0.5, 1, 1.5, 2, 3, 4, 6} need a reason.
 - **Evidence:** inventory §1.6 (G3 code uses a 4px grid; legacy 5px grid dropped).
 
-### UI-TOK-008 · MUST · One font family: `--font-sans` (Geist)
-- **All UI text** uses the inherited `font-sans` (Geist Variable, from `@fontsource-variable/geist` in `index.css`).
+### UI-TOK-008 · MUST · One font family: `--font-sans` (Inter)
+- **All UI text** uses the inherited `font-sans` (Inter Variable, from `@fontsource-variable/inter` in `index.css`).
 - **Feature code** never imports fonts (`@fontsource/*`, Google Fonts links, `@font-face`), never sets `font-family` / `fontFamily`, and never uses `font-[…]`.
 - **`font-mono`** is allowed only for raw technical content: JSON / XML payloads, API keys, log lines in technical screens.
 - **Check:** grep the diff for `@font-face`, `fonts.googleapis`, `@fontsource`, `font-family`, `fontFamily` and `font-\[`; `font-mono` only around payload or log text.
@@ -117,3 +116,23 @@ Use spacing steps 1, 2, 3, 4, 6 (4, 8, 12, 16, 24px):
 Digits then line up vertically without a monospace font. The grid cells (`NumberCell`, `AmountCell`, `DateCell`, `DateTimeCell`), the totals block and `NumberInput` apply it themselves; feature code adds it only for figures it renders by hand.
 - **Check:** the library cells and the totals block have `tabular-nums`; hand-rendered columns of figures in the diff have it too.
 - **Evidence:** inventory §1.5 (the price-list redesign used JetBrains Mono so prices align: the intent, without the second font); UI-GRID-004, UI-GRID-015.
+
+### UI-TOK-010 · MUST · Content sits in panes on the canvas
+The shell background is `bg-surface-canvas`. Every content area (command bar, list, reading pane, side pane, a settings body) is a pane: `rounded-pane bg-surface-pane shadow-pane`, separated by `gap-pane` and inset by `p-pane`. Inside a pane everything is flat: no nested cards with their own shadow, no second rounded container around a grid. The nav pane is not a pane: it sits directly on the canvas.
+- **Check:** shell layouts use the `Pane` component (or exactly those three classes); no `shadow-*` or `rounded-*` container inside a pane except the documented `FormSection` and `AgentNote`.
+- **Evidence:** D-37; the "Office suite, fresh" sketches.
+
+```tsx
+// ✅
+<div className="flex min-h-0 flex-1 gap-pane p-pane">
+  <Pane className="min-w-0 flex-1"><OrdersGrid /></Pane>
+  <Pane className="w-reading-pane"><OrderReadingPane id={selectedId} /></Pane>
+</div>
+// ❌
+<div className="rounded-xl bg-white p-6 shadow-md"><div className="rounded-lg border shadow-sm"><OrdersGrid /></div></div>
+```
+
+### UI-TOK-011 · MUST · The agent colour marks agent work and nothing else
+`agent`, `agent-subtle` and `agent-border` appear only on agent work ([agents.md](agents.md)): the spark icon, agent avatars, agent notes. They are never used for status, warnings or decoration, and agent work is never shown by colour alone: the spark icon (`AgentMark`) is always present.
+- **Check:** `text-agent`, `bg-agent*` and `border-agent*` appear only inside `AgentMark`, `AgentAvatar`, `AgentNote` and the LOS decision components.
+- **Evidence:** D-38.

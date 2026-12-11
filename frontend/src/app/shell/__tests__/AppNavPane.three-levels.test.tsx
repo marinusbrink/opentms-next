@@ -242,7 +242,7 @@ describe("AppNavPane – the icon rail with three levels", () => {
     render(<AppNavPane app={masterData} collapsed={true} onToggleCollapsed={() => {}} />);
 
     const general = within(nav()).getByRole("button", { name: "MasterData:Nav.General" });
-    expect(general.className).toContain("bg-brand");
+    expect(general.className).toContain("before:bg-brand");
     /* The rail shows the top level only. */
     expect(within(nav()).queryByRole("button", { name: "MasterData:Nav.Reference" })).toBeNull();
     expect(within(nav()).queryByRole("link", { name: "MasterData:Countries" })).toBeNull();
@@ -264,7 +264,7 @@ describe("AppNavPane – the icon rail with three levels", () => {
       fireEvent.click(within(nav()).getByRole("button", { name: "MasterData:Nav.General" }));
     });
 
-    expect(nav().className).toContain("w-[250px]");
+    expect(nav().className).toContain("w-nav-pane");
     expect(groupButton("MasterData:Nav.Relations")).toBeInTheDocument();
     expect(groupButton("MasterData:Nav.Reference")).toBeInTheDocument();
   });
@@ -276,7 +276,7 @@ describe("AppNavPane – the icon rail with three levels", () => {
       fireEvent.click(within(nav()).getByRole("button", { name: "MasterData:Nav.General" }));
     });
 
-    expect(nav().className).toContain("w-[250px]");
+    expect(nav().className).toContain("w-nav-pane");
     expect(listLink("MasterData:Countries")).toHaveAttribute("aria-current", "page");
   });
 });

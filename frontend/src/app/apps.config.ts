@@ -150,7 +150,7 @@ export const APPS: readonly AppDefinition[] = [
     path: "/dashboard",
     domains: ["Reporting"],
     icon: LayoutDashboard,
-    tileClass: "bg-sky-600",
+    tileClass: "bg-linear-to-br from-sky-400 to-blue-700",
     feature: "Apps.Dashboard",
   },
   {
@@ -159,7 +159,7 @@ export const APPS: readonly AppDefinition[] = [
     path: "/planboard",
     domains: ["PlanningExecution", "Orders", "MasterData"],
     icon: CalendarRange,
-    tileClass: "bg-emerald-600",
+    tileClass: "bg-linear-to-br from-emerald-400 to-emerald-700",
     feature: "Apps.Planboard",
     tenantOnly: true,
     hideNavPane: true,
@@ -183,7 +183,7 @@ export const APPS: readonly AppDefinition[] = [
     path: "/transport",
     domains: ["Orders", "PlanningExecution", "Financial", "MasterData"],
     icon: Truck,
-    tileClass: "bg-indigo-600",
+    tileClass: "bg-linear-to-br from-indigo-400 to-indigo-700",
     feature: "Apps.Transport",
     tenantOnly: true,
     /* Design 61 (features of design 56, all default on): Orders, Templates, Trips, Documents. The children of Orders
@@ -231,7 +231,7 @@ export const APPS: readonly AppDefinition[] = [
     path: "/finance",
     domains: ["Financial"],
     icon: Receipt,
-    tileClass: "bg-amber-600",
+    tileClass: "bg-linear-to-br from-amber-400 to-orange-600",
     feature: "Apps.Finance",
   },
   {
@@ -240,7 +240,7 @@ export const APPS: readonly AppDefinition[] = [
     path: "/master-data",
     domains: ["MasterData", "Orders", "PlanningExecution", "Financial", "Platform"],
     icon: Database,
-    tileClass: "bg-slate-600",
+    tileClass: "bg-linear-to-br from-slate-400 to-slate-700",
     feature: "Apps.MasterData",
     tenantOnly: true,
     /* PO 2026-10-16: the Master data app holds the master data of EVERY domain, one group per domain in its nav
@@ -405,7 +405,7 @@ export const APPS: readonly AppDefinition[] = [
     path: "/integrations",
     domains: ["Integrations", "MasterData", "Orders"],
     icon: Plug,
-    tileClass: "bg-violet-600",
+    tileClass: "bg-linear-to-br from-fuchsia-400 to-violet-700",
     feature: "Apps.Integrations",
     /* Design 72: the group Order intake. Received (the messages that came in through the mailboxes and the API, and
      * their trace /integrations/received/{messageId}) is its first and default entry; the order-intake setup follows:
@@ -444,7 +444,7 @@ export const APPS: readonly AppDefinition[] = [
     path: "/reports",
     domains: ["Reporting"],
     icon: BarChart3,
-    tileClass: "bg-rose-600",
+    tileClass: "bg-linear-to-br from-rose-400 to-rose-700",
     feature: "Apps.Reports",
   },
   /* Host only (docs/designs/tenants-and-editions.md, PO 2026-10-14): one app with the views Tenants and Editions.
@@ -456,7 +456,7 @@ export const APPS: readonly AppDefinition[] = [
     path: "/tenants",
     domains: ["Platform"],
     icon: Landmark,
-    tileClass: "bg-teal-700",
+    tileClass: "bg-linear-to-br from-cyan-400 to-teal-700",
     requiredPermission: ["Platform.Tenants", "Platform.Editions"],
     views: [
       { nameKey: "Tenants:Nav.Tenants", path: "/tenants/list", icon: Building2, requiredPermission: "Platform.Tenants" },
@@ -470,7 +470,7 @@ export const APPS: readonly AppDefinition[] = [
     /* Integrations for Administration → Services (the settings of the external services it owns). */
     domains: ["Platform", "Integrations"],
     icon: Shield,
-    tileClass: "bg-gray-700",
+    tileClass: "bg-linear-to-br from-gray-500 to-gray-800",
     feature: "Apps.Administration",
     hostAlwaysEnabled: true,
     views: [

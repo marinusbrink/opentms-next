@@ -69,7 +69,7 @@ export function TripSummaryCard({ map, onDropLegs, onDropOrder, busy }: TripSumm
       aria-busy={busy || undefined}
     >
       <header className="mb-2 flex items-center justify-between gap-2">
-        <h3 className="truncate font-semibold text-brand tabular-nums">{map.number}</h3>
+        <h3 className="truncate font-semibold text-brand-text tabular-nums">{map.number}</h3>
         <StatusBadge entity="TransportTrip" state={tripStatusName(map.status)} />
       </header>
       <dl className="grid grid-cols-2 gap-x-3 gap-y-1">

@@ -2,7 +2,7 @@
 
 These are the UI conventions for the OpenTMS Next front-end (Vite + React + TypeScript, Tailwind v4, shadcn/ui `base-nova`, AG Grid Enterprise). They were derived from the existing OpenTMS Angular app.
 
-- **Version:** 2026-10-10, from `dev-department` commit `120bb72` (branch `docs/ui-conventions`).
+- **Version:** 2026-12-11, from `dev-department` PR #45 (office suite, fresh; house colours; agent rules).
 - **The canonical copy** lives in `dev-department/conventions/ui/`. Change the rules there, not in this copy.
 
 ## What's inside

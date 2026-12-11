@@ -53,8 +53,8 @@ test.describe("AppShell + AppNavPane — shell navigation (critical risk)", () =
     const nav = page.getByRole("navigation", { name: /administration navigation/i });
     await expect(nav).toBeVisible();
 
-    // Pane starts expanded (w-[250px]).
-    await expect(nav).toHaveClass(/w-\[250px\]/);
+    // Pane starts expanded (w-nav-pane).
+    await expect(nav).toHaveClass(/w-nav-pane/);
 
     // Toggle collapses the pane.
     const toggle = page.getByRole("button", { name: /collapse navigation/i });
@@ -64,7 +64,7 @@ test.describe("AppShell + AppNavPane — shell navigation (critical risk)", () =
     // Toggle expands it again.
     const expandToggle = page.getByRole("button", { name: /expand navigation/i });
     await expandToggle.click();
-    await expect(nav).toHaveClass(/w-\[250px\]/);
+    await expect(nav).toHaveClass(/w-nav-pane/);
   });
 
   test("apps without views render full-width layout (no left nav pane)", async ({ page }) => {

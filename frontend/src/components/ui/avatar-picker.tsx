@@ -105,7 +105,7 @@ export function AvatarPicker({
           <span aria-hidden="true">{initials}</span>
         )}
         {dragOver && (
-          <span className="absolute inset-0 flex items-center justify-center bg-brand-subtle/80 text-brand" aria-hidden="true">
+          <span className="absolute inset-0 flex items-center justify-center bg-brand-subtle/80 text-brand-text" aria-hidden="true">
             <Upload className="size-8" />
           </span>
         )}

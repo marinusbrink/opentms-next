@@ -6,13 +6,16 @@
 
 **Revised 2026-10-10:** after seeing the first screens built on the recommendations, the product owner chose **the old look and feel, modernised**: **D-13 → A** (the ribbon on top of an editor: icon-over-label buttons in captioned groups, with Save visibly the primary) and **D-17 → A** (the label floats inside the field's outline), and the editor body sits on the `surface-page` colour. The rules UI-DLG-005, UI-ACT-007 and UI-FORM-001/003 and tokens.md §7 were changed in the same pass.
 
+**Revised 2026-12-11:** the product owner chose a modern visual direction, the **office suite, fresh** (D-37), after reviewing sketches of eight directions (design canvas *OpenTMS style options*, https://claude.ai/artifact/86tYHZLz73Qn2vCWf8V3Yh). Companies style it in their own **house colours** (D-36), and agent work gets one recognisable presentation (D-38). With it, **D-01 → D** (house colours, also on primary buttons) and **D-07 → C** (the list pane carries its title and presets as pivots). The rules UI-TOK-002/003/010/011, UI-PAGE-001/002/004/007, the new [ui-rules/agents.md](ui-rules/agents.md), tokens.md §1, §12 and §13 and [opentms-theme.css](opentms-theme.css) were changed in the same pass. Density (D-04) and the editor ribbon (D-13) are unchanged. After testing it locally the PO chose **office blue `#0F6CBD`** as the default house colour (D-36) and **a clearer font, Inter** (**D-03 → B**).
+
 | Group | Decisions taken |
 |---|---|
-| A. Look and feel | D-01 A, D-02 A, D-03 A, D-04 B, D-05 C, D-06 A |
-| B. Page and grid | D-07 A, D-08 A, D-09 C, D-10 B, D-11 A, D-12 A |
+| A. Look and feel | **D-01 D** (revised 2026-12-11), D-02 A, **D-03 B** (revised 2026-12-11), D-04 B, D-05 C, D-06 A |
+| B. Page and grid | **D-07 C** (revised 2026-12-11), D-08 A, D-09 C, D-10 B, D-11 A, D-12 A |
 | C. Dialogs, forms, actions | **D-13 A** (revised 2026-10-10), D-14 A, D-15 A, D-16 A, **D-17 A** (revised 2026-10-10), D-18 B, D-19 B, D-20 A, D-21 A, D-22 A |
 | D. Formatting | D-23 A, D-25 A |
 | E. Smaller items | D-26 to D-35: recommendation |
+| F. Visual direction (2026-12-11) | D-36 A, D-37 A, D-38 A |
 
 **Still open:**
 - **D-24 (timezone).** The recommendation depends on what the opentms-next backend exposes. Until that is known, rules use the browser timezone through one shared formatter (UI-FMT-005), so switching later is a one-file change.
@@ -45,6 +48,8 @@ You can answer briefly, for example "D-01 A, D-02 A, D-05 B …". Items marked *
 
 **Recommendation: A.** Tenants who chose red or green will notice immediately, and the mechanism is a single CSS variable. It requires the same contrast check per tenant colour that design #21 did for blue; flag it in proposals.
 
+**Revised 2026-12-11 → D (new option):** house colours. A company sets a main and an optional second house colour; the main colour is also `primary`, so buttons carry it. The contrast problem behind design #21 is solved by computing the foreground (white or near-black) and a darkened text shade at runtime. Details in D-36.
+
 ### D-02 Status colours
 **Old app:** order, task and file status colours are **tenant-configured** background + font pairs (`App.ColorSettings.*`, empty defaults; §1.3).
 
@@ -69,6 +74,8 @@ You can answer briefly, for example "D-01 A, D-02 A, D-05 B …". Items marked *
 | C | Poppins. |
 
 **Recommendation: A.** The font is not what makes users feel at home; density is (D-04).
+
+**Revised 2026-12-11 → B (Inter):** the PO found Geist not clear enough. Inter was drawn for screens: a tall x-height, open shapes and clearly different `I`, `l` and `1` keep small labels and dense grids readable. Tabular figures (UI-TOK-009) work the same.
 
 ### D-04 Density (blocking)
 **Old app (§1.10):**
@@ -128,6 +135,8 @@ You can answer briefly, for example "D-01 A, D-02 A, D-05 B …". Items marked *
 | B | A small page title above the command bar. |
 
 **Recommendation: A.** It is consistent in both apps and saves vertical space.
+
+**Revised 2026-12-11 → C (new option):** a pane header inside the list pane: the list's name (20px), its row count, quick-filter chips, and the saved presets as pivots. It costs one row, and it replaces the preset entries in the nav pane. No breadcrumbs.
 
 ### D-08 Command bar style
 **New app:** the command bar has two styles behind the ABP feature `UI.CommonToolbar`: a boxed button bar (off) and an Office-365 text strip (on, design #27).
@@ -415,3 +424,40 @@ You can accept these as a block.
 | D-33 | Toast position | top right (toastr). New app: bottom right. | Bottom right (new app, shadcn Sonner default). |
 | D-34 | Grid empty / loading texts | English ag-grid defaults (gap). New app: localized overlays + "Clear filters". | New app behaviour. |
 | D-35 | Master-data tab skeleton | Right-aligned tabs; "General" first; icon-only Attachments / Remarks / Identification (49 files). | Keep exactly, as a rule. |
+
+---
+
+## F. Visual direction (2026-12-11)
+
+### D-36 House colours
+**Question:** how far can a company restyle OpenTMS?
+
+| Option | Description |
+|---|---|
+| **A** | Two house colours (main and optional second) and an app bar style (`solid`, the default, or `light`). Everything else (hover, tints, foregrounds, text shade, canvas tint) is derived. |
+| B | Only one colour, as before (D-01 A). |
+| C | A full theme editor (every token). |
+
+**Decision: A** (PO, 2026-12-11: "companies can customize the look and feel in their own house colours"). B is too little for companies with two corporate colours; C lets a company break contrast and makes support screenshots unrecognisable. The settings and the screen to set them arrive with their own Platform design; until then the old `Theme` / `CustomColor` settings feed the main colour.
+
+### D-37 Shell and surfaces
+**Question:** which visual direction?
+
+| Option | Description |
+|---|---|
+| **A** | Office suite, fresh: app bar in the house colour (or on the canvas with the `light` style, D-36), an app launcher flyout with Find apps and colourful app tiles, nav pane on the canvas, white rounded panes with a soft shadow on a lightly tinted canvas, command bar pane, list pane with a pane header, reading pane. |
+| B | Office suite, classic: brand-coloured app bar, flat grey panes edge to edge. |
+| C | One of the bolder directions (Signal, Mission control, Bento). |
+
+**Decision: A** (PO, 2026-12-11). After testing it locally the PO asked for it closer to Office 365: the solid app bar in office blue is the default, the canvas is a light neutral grey, and the app launcher has Find apps and colourful tiles. A company that wants the bar on the canvas chooses the `light` style. The earlier directions are kept on the design canvas for reference.
+
+### D-38 Agent work
+**Question:** how does work done by agents appear on screen?
+
+| Option | Description |
+|---|---|
+| **A** | One fixed agent colour (not the house colour) and a spark icon on every record an agent handled; a note with the reason in the reading pane; LOS exceptions read like messages, with a decision view (proposal, reasoning, choices, autonomy) and an "Ask the agent" side pane. |
+| B | No visual distinction; agent changes appear only in the history. |
+
+**Decision: A** (shown in the chosen sketches; PO, 2026-12-11). People need to see which facts an agent produced before they trust the autonomy ladder. Rules: [ui-rules/agents.md](ui-rules/agents.md).
+

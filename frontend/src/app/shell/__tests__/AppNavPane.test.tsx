@@ -154,20 +154,20 @@ describe("AppNavPane (critical + high risk)", () => {
       expect(inactiveLink).not.toHaveAttribute("aria-current");
     });
 
-    it("active leaf entry in expanded mode has bg-brand fill class", () => {
+    it("active leaf entry in expanded mode has the brand indicator (before:bg-brand)", () => {
       (useLocation as ReturnType<typeof vi.fn>).mockReturnValue({ pathname: "/admin/users" });
       render(<AppNavPane app={ADMIN_APP} collapsed={false} onToggleCollapsed={vi.fn()} />);
       const activeLink = screen.getByRole("link", { name: /Administration:Users/ });
-      expect(activeLink.className).toContain("bg-brand");
+      expect(activeLink.className).toContain("before:bg-brand");
     });
 
-    it("active leaf entry in collapsed mode has bg-brand fill class on the icon container link", () => {
+    it("active leaf entry in collapsed mode has the brand indicator (before:bg-brand) on the icon container link", () => {
       (useLocation as ReturnType<typeof vi.fn>).mockReturnValue({ pathname: "/admin/users" });
       render(<AppNavPane app={ADMIN_APP} collapsed={true} onToggleCollapsed={vi.fn()} />);
       const nav = screen.getByRole("navigation");
       const activeLink = nav.querySelector('ul li a[aria-current="page"]');
       expect(activeLink).not.toBeNull();
-      expect((activeLink as HTMLElement).className).toContain("bg-brand");
+      expect((activeLink as HTMLElement).className).toContain("before:bg-brand");
     });
   });
 
@@ -289,11 +289,11 @@ describe("AppNavPane (critical + high risk)", () => {
       expect(nav.className).toContain("w-14");
     });
 
-    it("collapsed=false on wide viewport: nav has expanded width class w-[250px]", () => {
+    it("collapsed=false on wide viewport: nav has expanded width class w-nav-pane", () => {
       setupWideViewport();
       render(<AppNavPane app={ADMIN_APP} collapsed={false} onToggleCollapsed={vi.fn()} />);
       const nav = screen.getByRole("navigation");
-      expect(nav.className).toContain("w-[250px]");
+      expect(nav.className).toContain("w-nav-pane");
     });
 
     it("collapsed=true: pane has icon-rail width w-14 regardless of viewport", () => {
@@ -314,7 +314,7 @@ describe("AppNavPane (critical + high risk)", () => {
       // navCollapsed=false is passed down. The pane must honour that and show expanded.
       render(<AppNavPane app={ADMIN_APP} collapsed={false} onToggleCollapsed={vi.fn()} />);
       const nav = screen.getByRole("navigation");
-      expect(nav.className).toContain("w-[250px]");
+      expect(nav.className).toContain("w-nav-pane");
     });
   });
 
@@ -393,11 +393,11 @@ describe("AppNavPane (critical + high risk)", () => {
       );
       const nav = container.querySelector("nav");
       expect(nav).not.toBeNull();
-      // The surface is a token, not a raw colour and not an inline style; opentms-theme.css
-      // redefines --surface-page under .dark, so no dark: variant is needed here.
+      // The nav pane sits on the canvas (UI-TOK-010): it paints no surface of its own, no raw colour and no inline
+      // style, so the canvas token (redefined under .dark) shows through.
       const styleAttr = (nav as HTMLElement).getAttribute("style") ?? "";
       expect(styleAttr).not.toContain("F8F9FA");
-      expect((nav as HTMLElement).className).toContain("bg-surface-page");
+      expect((nav as HTMLElement).className).not.toMatch(/\bbg-/);
       expect((nav as HTMLElement).className).not.toMatch(/#[0-9a-fA-F]{3,8}/);
     });
   });

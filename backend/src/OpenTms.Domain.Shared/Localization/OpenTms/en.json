@@ -13,6 +13,8 @@
     "App:Reports": "Reports",
     "Shell:AppLauncher": "App launcher",
     "Shell:Apps": "Apps",
+    "Shell:FindApps": "Find OpenTMS apps",
+    "Shell:NoAppsFound": "No apps match your search",
     "Shell:SignIn": "Sign in",
     "Shell:SignOut": "Sign out",
     "Shell:SignedInAs": "Signed in as",

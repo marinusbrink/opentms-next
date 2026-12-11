@@ -308,14 +308,14 @@ function MapPaneBody({ instanceId }: PlanboardPaneProps) {
 
           {departure && (
             <Marker longitude={departure.longitude} latitude={departure.latitude} anchor="bottom">
-              <span role="img" aria-label={t("Planboard:Map.Departure")} title={t("Planboard:Map.Departure")} className="text-brand">
+              <span role="img" aria-label={t("Planboard:Map.Departure")} title={t("Planboard:Map.Departure")} className="text-brand-text">
                 <CircleDot className="size-5" aria-hidden="true" />
               </span>
             </Marker>
           )}
           {arrival && (
             <Marker longitude={arrival.longitude} latitude={arrival.latitude} anchor="bottom">
-              <span role="img" aria-label={t("Planboard:Map.Arrival")} title={t("Planboard:Map.Arrival")} className="text-brand">
+              <span role="img" aria-label={t("Planboard:Map.Arrival")} title={t("Planboard:Map.Arrival")} className="text-brand-text">
                 <Flag className="size-5" aria-hidden="true" />
               </span>
             </Marker>

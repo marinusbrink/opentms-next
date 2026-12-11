@@ -151,7 +151,7 @@ export function TripRequestSection({ form, mode, order }: TripRequestSectionProp
   return (
     <FormSection title={t("Orders:TripRequest")}>
       <div className="mb-3 flex items-center gap-4">
-        <label className="flex items-center gap-2 text-label font-semibold text-brand" htmlFor={form.id("trip-enabled")}>
+        <label className="flex items-center gap-2 text-label font-semibold text-brand-text" htmlFor={form.id("trip-enabled")}>
           <Checkbox id={form.id("trip-enabled")} checked={request.enabled} disabled={readOnly} onCheckedChange={(next) => enable(next === true)} />
           {t("Orders:TripRequestHint")}
         </label>
