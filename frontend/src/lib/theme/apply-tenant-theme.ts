@@ -4,7 +4,7 @@
  * colour and the app bar style get their own settings with the Platform design for the theming screen, and until
  * then follow the main colour and the light style. */
 
-export const BRAND_FALLBACK = "#0B7A75";
+export const BRAND_FALLBACK = "#0F6CBD";
 
 const THEME_MAP: Record<string, string> = {
   default: "#FBA91A",

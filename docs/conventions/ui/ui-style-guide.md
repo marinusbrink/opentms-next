@@ -203,14 +203,14 @@ The old app asked "Confirm / Are you sure? / Ok". Users clicked Ok without readi
 
 ## Typography
 
-**One typeface: Geist** (Geist Variable, installed from npm). It is used for everything: labels, data, numbers, titles.
+**One typeface: Inter** (Inter Variable, installed from npm; D-03 revised 2026-12-11, it replaced Geist for clarity). It is used for everything: labels, data, numbers, titles.
 
 **Why not keep the old fonts?** Users of the old app never saw one consistent font:
 - Metronic chrome rendered in **Poppins**;
 - the screens they actually work in (Material form fields, dialogs and every ag-grid) rendered in the **operating system's font** (Segoe UI on Windows);
 - the redesigned islands added **DM Sans** and **JetBrains Mono**.
 
-Matching "the old font" would mean picking one of four. Geist is a neutral sans-serif in the same style as those system fonts, so text density stays close to what users see today. It was already the new app's choice (decision D-03).
+Matching "the old font" would mean picking one of four. Inter is a neutral sans-serif in the same style as those system fonts, drawn for screens with a tall x-height, so text density stays close to what users see today. It was already the new app's choice (decision D-03).
 
 **The scale:** the old app had 70 different font sizes in practice, which clustered on a handful of steps. Those steps are kept:
 
@@ -225,7 +225,7 @@ Matching "the old font" would mean picking one of four. Geist is a neutral sans-
 
 There is no 11px text. The old app's 11px badges become 12px, for legibility.
 
-**Aligned figures without a second font.** The price-list redesign switched to a monospace font so that prices line up in a column. The new app gets the same effect with **tabular figures** (`tabular-nums`): every digit takes the same width, in Geist itself.
+**Aligned figures without a second font.** The price-list redesign switched to a monospace font so that prices line up in a column. The new app gets the same effect with **tabular figures** (`tabular-nums`): every digit takes the same width, in Inter itself.
 
 ```
 proportional   1.111,10        tabular   1.111,10

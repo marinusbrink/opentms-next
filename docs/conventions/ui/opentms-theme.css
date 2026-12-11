@@ -27,13 +27,13 @@
        --brand-foreground          white or near-black, whichever contrasts best with --brand
        --brand-accent-foreground   the same for --brand-accent
        --brand-text                --brand darkened until it reads at 4.5:1 on white (links, captions)
-     The defaults are the product petrol. Everything else derives from these values,
+     The defaults are office blue. Everything else derives from these values,
      so never set a derived token by hand. */
-  --brand: #0B7A75;
+  --brand: #0F6CBD;
   --brand-accent: var(--brand);
   --brand-foreground: #FFFFFF;
   --brand-accent-foreground: #FFFFFF;
-  --brand-text: #0A6662;
+  --brand-text: #0F6CBD;
   --brand-hover: color-mix(in oklab, var(--brand) 85%, black);
   --brand-subtle: color-mix(in oklab, var(--brand) 12%, white);   /* selected rows, active nav, hover */
   --brand-soft: color-mix(in oklab, var(--brand) 27%, white);     /* drop zones, soft highlight */

@@ -19,10 +19,10 @@ A company styles OpenTMS in its own **house colours**: one main colour, and opti
 
 | Value | Source | Fallback |
 |---|---|---|
-| `--brand` (main house colour) | the tenant's main house colour; until the house-colour settings exist, `App.UiManagement.Theme` / `CustomColor` and the theme map below | `#0B7A75` (product petrol) |
+| `--brand` (main house colour) | the tenant's main house colour; until the house-colour settings exist, `App.UiManagement.Theme` / `CustomColor` and the theme map below | `#0F6CBD` (office blue) |
 | `--brand-accent` (second house colour) | the tenant's second house colour | `--brand` |
 | `--brand-foreground`, `--brand-accent-foreground` | computed: white or `#111111`, whichever has the higher contrast with the colour | white |
-| `--brand-text` | computed: `--brand` darkened in oklab steps until it reaches 4.5:1 on white | `#0A6662` |
+| `--brand-text` | computed: `--brand` darkened in oklab steps until it reaches 4.5:1 on white | `#0F6CBD` |
 | `data-app-bar` on `<html>` | the tenant's app bar style: `light` (default) or `solid` | `light` |
 
 The settings that hold the two colours and the app bar style are Platform settings. They arrive with the design that builds the theming screen; this file defines only the tokens they feed.
@@ -61,7 +61,7 @@ The settings that hold the two colours and the app bar style are Platform settin
 | `green` | `#006847` |
 | `blue` | `#38A8C6` |
 | `custom` | tenant `CustomColor` |
-| missing / empty | `#0B7A75` |
+| missing / empty | `#0F6CBD` |
 
 ## 2. Surfaces and borders
 
@@ -122,7 +122,7 @@ Status colours are **tenant data**: a background + font colour pair per state, f
 
 | Old value | New token | Old use |
 |---|---|---|
-| Poppins (Metronic) / system stack (Material, ag-grid) | `--font-sans` = Geist Variable (D-03) | all text |
+| Poppins (Metronic) / system stack (Material, ag-grid) | `--font-sans` = Inter Variable (D-03, revised 2026-12-11) | all text |
 | 14px body | `text-sm` (14px) | body, form values, buttons |
 | 12px | `text-label` (12px / 16px) | field labels, section captions, grid footer, hints |
 | 13px grid text | `--grid-font-size` (13px) | grid cells and headers |

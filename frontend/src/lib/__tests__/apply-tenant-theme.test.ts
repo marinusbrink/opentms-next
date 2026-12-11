@@ -37,20 +37,20 @@ describe("resolveBrand (UI-TOK-003, D-01)", () => {
 });
 
 describe("house colours (D-36, UI-TOK-002/003)", () => {
-  it("falls back to the product petrol", () => {
-    expect(BRAND_FALLBACK).toBe("#0B7A75");
-    expect(resolveHouseColours(undefined)).toEqual({ main: "#0B7A75", accent: "#0B7A75", appBarStyle: "light" });
+  it("falls back to office blue", () => {
+    expect(BRAND_FALLBACK).toBe("#0F6CBD");
+    expect(resolveHouseColours(undefined)).toEqual({ main: "#0F6CBD", accent: "#0F6CBD", appBarStyle: "light" });
   });
 
   it("picks the foreground with the better contrast", () => {
-    expect(foregroundFor("#0B7A75")).toBe("#FFFFFF");
+    expect(foregroundFor("#0F6CBD")).toBe("#FFFFFF");
     expect(foregroundFor("#E20613")).toBe("#FFFFFF");
     expect(foregroundFor("#FBA91A")).toBe(DARK_FOREGROUND);
     expect(foregroundFor("#FFFF00")).toBe(DARK_FOREGROUND);
   });
 
   it("darkens a light house colour until it reads as text on white", () => {
-    expect(readableTextColour("#0B7A75")).toBe("#0B7A75");
+    expect(readableTextColour("#0F6CBD")).toBe("#0F6CBD");
     const orangeText = readableTextColour("#FBA91A");
     expect(orangeText).not.toBe("#FBA91A");
     expect(contrastRatio(orangeText, "#FFFFFF")).toBeGreaterThanOrEqual(4.5);

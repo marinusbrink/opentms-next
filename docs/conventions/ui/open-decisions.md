@@ -6,11 +6,11 @@
 
 **Revised 2026-10-10:** after seeing the first screens built on the recommendations, the product owner chose **the old look and feel, modernised**: **D-13 → A** (the ribbon on top of an editor: icon-over-label buttons in captioned groups, with Save visibly the primary) and **D-17 → A** (the label floats inside the field's outline), and the editor body sits on the `surface-page` colour. The rules UI-DLG-005, UI-ACT-007 and UI-FORM-001/003 and tokens.md §7 were changed in the same pass.
 
-**Revised 2026-12-11:** the product owner chose a modern visual direction, the **office suite, fresh** (D-37), after reviewing sketches of eight directions (design canvas *OpenTMS style options*, https://claude.ai/artifact/86tYHZLz73Qn2vCWf8V3Yh). Companies style it in their own **house colours** (D-36), and agent work gets one recognisable presentation (D-38). With it, **D-01 → D** (house colours, also on primary buttons) and **D-07 → C** (the list pane carries its title and presets as pivots). The rules UI-TOK-002/003/010/011, UI-PAGE-001/002/004/007, the new [ui-rules/agents.md](ui-rules/agents.md), tokens.md §1, §12 and §13 and [opentms-theme.css](opentms-theme.css) were changed in the same pass. The font (D-03, Geist), density (D-04) and the editor ribbon (D-13) are unchanged.
+**Revised 2026-12-11:** the product owner chose a modern visual direction, the **office suite, fresh** (D-37), after reviewing sketches of eight directions (design canvas *OpenTMS style options*, https://claude.ai/artifact/86tYHZLz73Qn2vCWf8V3Yh). Companies style it in their own **house colours** (D-36), and agent work gets one recognisable presentation (D-38). With it, **D-01 → D** (house colours, also on primary buttons) and **D-07 → C** (the list pane carries its title and presets as pivots). The rules UI-TOK-002/003/010/011, UI-PAGE-001/002/004/007, the new [ui-rules/agents.md](ui-rules/agents.md), tokens.md §1, §12 and §13 and [opentms-theme.css](opentms-theme.css) were changed in the same pass. Density (D-04) and the editor ribbon (D-13) are unchanged. After testing it locally the PO chose **office blue `#0F6CBD`** as the default house colour (D-36) and **a clearer font, Inter** (**D-03 → B**).
 
 | Group | Decisions taken |
 |---|---|
-| A. Look and feel | **D-01 D** (revised 2026-12-11), D-02 A, D-03 A, D-04 B, D-05 C, D-06 A |
+| A. Look and feel | **D-01 D** (revised 2026-12-11), D-02 A, **D-03 B** (revised 2026-12-11), D-04 B, D-05 C, D-06 A |
 | B. Page and grid | **D-07 C** (revised 2026-12-11), D-08 A, D-09 C, D-10 B, D-11 A, D-12 A |
 | C. Dialogs, forms, actions | **D-13 A** (revised 2026-10-10), D-14 A, D-15 A, D-16 A, **D-17 A** (revised 2026-10-10), D-18 B, D-19 B, D-20 A, D-21 A, D-22 A |
 | D. Formatting | D-23 A, D-25 A |
@@ -74,6 +74,8 @@ You can answer briefly, for example "D-01 A, D-02 A, D-05 B …". Items marked *
 | C | Poppins. |
 
 **Recommendation: A.** The font is not what makes users feel at home; density is (D-04).
+
+**Revised 2026-12-11 → B (Inter):** the PO found Geist not clear enough. Inter was drawn for screens: a tall x-height, open shapes and clearly different `I`, `l` and `1` keep small labels and dense grids readable. Tabular figures (UI-TOK-009) work the same.
 
 ### D-04 Density (blocking)
 **Old app (§1.10):**

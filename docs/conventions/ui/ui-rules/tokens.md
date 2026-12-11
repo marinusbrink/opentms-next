@@ -39,8 +39,8 @@ Text in the house colour on a white or canvas background uses `text-brand-text`,
 ```
 
 ### UI-TOK-003 · MUST · House colours are company-specific: never hard-code them
-Only `applyTenantTheme()` sets `--brand`, `--brand-accent`, `--brand-foreground`, `--brand-accent-foreground`, `--brand-text` and the `data-app-bar` attribute. Code never assumes a particular hue: no "orange", "blue" or "petrol" in names, no fixed brand-coloured images or SVG fills, and no contrast decision of its own (the computed foregrounds make it). The product petrol `#0B7A75` is a fallback, not a design constant.
-- **Check:** grep for `#0B7A75`, `#0F6CBD`, `#fba91a`, `#FBA91A` outside `src/styles/` and `applyTenantTheme`. SVG icons use `currentColor`. Text on `bg-brand` uses `text-brand-foreground`; on `bg-brand-accent`, `text-brand-accent-foreground`.
+Only `applyTenantTheme()` sets `--brand`, `--brand-accent`, `--brand-foreground`, `--brand-accent-foreground`, `--brand-text` and the `data-app-bar` attribute. Code never assumes a particular hue: no "orange", "blue" or "petrol" in names, no fixed brand-coloured images or SVG fills, and no contrast decision of its own (the computed foregrounds make it). The default office blue `#0F6CBD` is a fallback, not a design constant.
+- **Check:** grep for `#0F6CBD`, `#fba91a`, `#FBA91A` outside `src/styles/` and `applyTenantTheme`. SVG icons use `currentColor`. Text on `bg-brand` uses `text-brand-foreground`; on `bg-brand-accent`, `text-brand-accent-foreground`.
 - **Evidence:** inventory §1.1 (5 themes + custom colour; the hard-coded orange broke tenant theming in 9 files); D-01, D-36.
 
 ### UI-TOK-004 · MUST · The AG Grid theme comes from tokens
@@ -92,8 +92,8 @@ Use spacing steps 1, 2, 3, 4, 6 (4, 8, 12, 16, 24px):
 - **Check:** spacing classes outside {0.5, 1, 1.5, 2, 3, 4, 6} need a reason.
 - **Evidence:** inventory §1.6 (G3 code uses a 4px grid; legacy 5px grid dropped).
 
-### UI-TOK-008 · MUST · One font family: `--font-sans` (Geist)
-- **All UI text** uses the inherited `font-sans` (Geist Variable, from `@fontsource-variable/geist` in `index.css`).
+### UI-TOK-008 · MUST · One font family: `--font-sans` (Inter)
+- **All UI text** uses the inherited `font-sans` (Inter Variable, from `@fontsource-variable/inter` in `index.css`).
 - **Feature code** never imports fonts (`@fontsource/*`, Google Fonts links, `@font-face`), never sets `font-family` / `fontFamily`, and never uses `font-[…]`.
 - **`font-mono`** is allowed only for raw technical content: JSON / XML payloads, API keys, log lines in technical screens.
 - **Check:** grep the diff for `@font-face`, `fonts.googleapis`, `@fontsource`, `font-family`, `fontFamily` and `font-\[`; `font-mono` only around payload or log text.
