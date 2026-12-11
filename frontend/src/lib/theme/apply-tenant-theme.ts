@@ -2,7 +2,7 @@
  * their computed foregrounds, --brand-text and the app bar style; every other shade derives from them in
  * opentms-theme.css. The main colour comes from the tenant settings App.UiManagement.Theme / CustomColor; the second
  * colour and the app bar style get their own settings with the Platform design for the theming screen, and until
- * then follow the main colour and the light style. */
+ * then follow the main colour and the solid style. */
 
 export const BRAND_FALLBACK = "#0F6CBD";
 
@@ -43,7 +43,7 @@ export function resolveBrand(settings: TenantUiSettings): string {
 
 export function resolveHouseColours(settings: TenantUiSettings): HouseColours {
   const main = resolveBrand(settings);
-  return { main, accent: main, appBarStyle: "light" };
+  return { main, accent: main, appBarStyle: "solid" };
 }
 
 type Rgb = [number, number, number];
@@ -99,7 +99,7 @@ export function applyHouseColours(colours: HouseColours, root: HTMLElement = doc
 
 const PREVIEW_KEY = "opentms.houseColourPreview";
 
-/* Development only: try house colours before their settings exist, with ?house=FBA91A&house2=1F3A5F&appBar=solid
+/* Development only: try house colours before their settings exist, with ?house=FBA91A&house2=1F3A5F&appBar=light
  * (hex without "#"; house2 and appBar are optional). The choice lasts for the browser tab; ?house=off clears it. */
 export function readHouseColourPreview(search: string, storage: Storage): HouseColours | null {
   const params = new URLSearchParams(search);
@@ -113,7 +113,7 @@ export function readHouseColourPreview(search: string, storage: Storage): HouseC
     if (!HEX_COLOUR.test(main)) return null;
     const second = params.get("house2");
     const accent = second && HEX_COLOUR.test(`#${second}`) ? `#${second}` : main;
-    const appBarStyle: AppBarStyle = params.get("appBar") === "solid" ? "solid" : "light";
+    const appBarStyle: AppBarStyle = params.get("appBar") === "light" ? "light" : "solid";
     const preview = { main, accent, appBarStyle };
     storage.setItem(PREVIEW_KEY, JSON.stringify(preview));
     return preview;

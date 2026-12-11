@@ -24,7 +24,7 @@ export function gridThemeParams() {
     selectedRowBackgroundColor: "var(--grid-selected-row-bg)",
     rowHoverColor: "var(--brand-subtle)",
     borderColor: "var(--border)",
-    headerBackgroundColor: "var(--surface-page)",
+    headerBackgroundColor: "var(--surface-page)",   // subtle neutral grey inside the pane
     foregroundColor: "var(--foreground)",
     backgroundColor: "var(--background)",
     wrapperBorderRadius: 0,

@@ -369,9 +369,9 @@ describe("AppCommandBar", () => {
     const cmd = makeCommand({ id: "act", labelKey: "Test:Action" });
     const { container } = render(<AppCommandBar commands={[cmd]} />);
     const bar = container.firstElementChild!;
-    expect(bar.className).toContain("border-b-2");
+    expect(bar.className).toContain("border-b");
     expect(bar.className).toContain("border-b-border");
-    expect(bar.className).toContain("bg-surface-page");
+    expect(bar.className).toContain("bg-surface-pane");
     expect(bar.className).not.toMatch(/#[0-9a-fA-F]{3,8}/);
   });
 

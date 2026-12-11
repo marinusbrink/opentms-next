@@ -13,6 +13,8 @@
     "App:Reports": "Rapporten",
     "Shell:AppLauncher": "App-starter",
     "Shell:Apps": "Apps",
+    "Shell:FindApps": "OpenTMS-apps zoeken",
+    "Shell:NoAppsFound": "Geen apps gevonden",
     "Shell:SignIn": "Inloggen",
     "Shell:SignOut": "Uitloggen",
     "Shell:SignedInAs": "Ingelogd als",

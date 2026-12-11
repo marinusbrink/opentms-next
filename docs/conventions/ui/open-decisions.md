@@ -434,7 +434,7 @@ You can accept these as a block.
 
 | Option | Description |
 |---|---|
-| **A** | Two house colours (main and optional second) and an app bar style (`light` or `solid`). Everything else (hover, tints, foregrounds, text shade, canvas tint) is derived. |
+| **A** | Two house colours (main and optional second) and an app bar style (`solid`, the default, or `light`). Everything else (hover, tints, foregrounds, text shade, canvas tint) is derived. |
 | B | Only one colour, as before (D-01 A). |
 | C | A full theme editor (every token). |
 
@@ -445,11 +445,11 @@ You can accept these as a block.
 
 | Option | Description |
 |---|---|
-| **A** | Office suite, fresh: app bar on the canvas (or solid, D-36), nav pane on the canvas, white rounded panes with a soft shadow on a lightly tinted canvas, command bar pane, list pane with a pane header, reading pane. |
+| **A** | Office suite, fresh: app bar in the house colour (or on the canvas with the `light` style, D-36), an app launcher flyout with Find apps and colourful app tiles, nav pane on the canvas, white rounded panes with a soft shadow on a lightly tinted canvas, command bar pane, list pane with a pane header, reading pane. |
 | B | Office suite, classic: brand-coloured app bar, flat grey panes edge to edge. |
 | C | One of the bolder directions (Signal, Mission control, Bento). |
 
-**Decision: A** (PO, 2026-12-11). B remains reachable for a company through the `solid` app bar style. The earlier directions are kept on the design canvas for reference.
+**Decision: A** (PO, 2026-12-11). After testing it locally the PO asked for it closer to Office 365: the solid app bar in office blue is the default, the canvas is a light neutral grey, and the app launcher has Find apps and colourful tiles. A company that wants the bar on the canvas chooses the `light` style. The earlier directions are kept on the design canvas for reference.
 
 ### D-38 Agent work
 **Question:** how does work done by agents appear on screen?

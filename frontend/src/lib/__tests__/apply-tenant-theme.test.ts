@@ -39,7 +39,7 @@ describe("resolveBrand (UI-TOK-003, D-01)", () => {
 describe("house colours (D-36, UI-TOK-002/003)", () => {
   it("falls back to office blue", () => {
     expect(BRAND_FALLBACK).toBe("#0F6CBD");
-    expect(resolveHouseColours(undefined)).toEqual({ main: "#0F6CBD", accent: "#0F6CBD", appBarStyle: "light" });
+    expect(resolveHouseColours(undefined)).toEqual({ main: "#0F6CBD", accent: "#0F6CBD", appBarStyle: "solid" });
   });
 
   it("picks the foreground with the better contrast", () => {
@@ -72,8 +72,9 @@ describe("house colours (D-36, UI-TOK-002/003)", () => {
 describe("house colour preview (development only)", () => {
   it("reads the colours from the query string and keeps them for the tab", () => {
     sessionStorage.clear();
-    expect(readHouseColourPreview("?house=FBA91A&house2=1F3A5F&appBar=solid", sessionStorage)).toEqual({ main: "#FBA91A", accent: "#1F3A5F", appBarStyle: "solid" });
-    expect(readHouseColourPreview("", sessionStorage)).toEqual({ main: "#FBA91A", accent: "#1F3A5F", appBarStyle: "solid" });
+    expect(readHouseColourPreview("?house=FBA91A&house2=1F3A5F&appBar=light", sessionStorage)).toEqual({ main: "#FBA91A", accent: "#1F3A5F", appBarStyle: "light" });
+    expect(readHouseColourPreview("", sessionStorage)).toEqual({ main: "#FBA91A", accent: "#1F3A5F", appBarStyle: "light" });
+    expect(readHouseColourPreview("?house=FBA91A", sessionStorage)?.appBarStyle).toBe("solid");
     expect(readHouseColourPreview("?house=off", sessionStorage)).toBeNull();
     expect(readHouseColourPreview("", sessionStorage)).toBeNull();
   });

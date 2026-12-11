@@ -23,7 +23,7 @@ A company styles OpenTMS in its own **house colours**: one main colour, and opti
 | `--brand-accent` (second house colour) | the tenant's second house colour | `--brand` |
 | `--brand-foreground`, `--brand-accent-foreground` | computed: white or `#111111`, whichever has the higher contrast with the colour | white |
 | `--brand-text` | computed: `--brand` darkened in oklab steps until it reaches 4.5:1 on white | `#0F6CBD` |
-| `data-app-bar` on `<html>` | the tenant's app bar style: `light` (default) or `solid` | `light` |
+| `data-app-bar` on `<html>` | the tenant's app bar style: `solid` (default, the bar in the second house colour) or `light` (the bar on the canvas) | `solid` |
 
 The settings that hold the two colours and the app bar style are Platform settings. They arrive with the design that builds the theming screen; this file defines only the tokens they feed.
 
@@ -32,7 +32,7 @@ The settings that hold the two colours and the app bar style are Platform settin
 | `--brand` | `bg-brand`, `border-brand` | primary buttons (through `--primary`), active nav indicator, active tab and pivot underline, selection indicator, focus ring, the entity-editor header bar, command icons of the primary command |
 | `--brand-foreground` | `text-brand-foreground` | text and icons on any `bg-brand` surface |
 | `--brand-text` | `text-brand-text` | brand-coloured text on white or the canvas: links, record numbers in grids, section captions |
-| `--brand-accent` / `--brand-accent-foreground` | `bg-brand-accent`, `text-brand-accent-foreground` | the app bar in `solid` style, the logo tile, the count badge on the app launcher |
+| `--brand-accent` / `--brand-accent-foreground` | `bg-brand-accent`, `text-brand-accent-foreground` | the app bar (default `solid` style), the logo tile, the count badge on the app launcher |
 | `--brand-hover` | `hover:bg-brand-hover` | hover on brand surfaces |
 | `--brand-subtle` | `bg-brand-subtle` | selected grid rows and list items, the active nav item, row hover |
 | `--brand-soft` | `bg-brand-soft` | drop zones, soft highlight |
@@ -68,9 +68,9 @@ The settings that hold the two colours and the app bar style are Platform settin
 | Old value | New token | Old use |
 |---|---|---|
 | `#fff` | `--background` / `--card` (`bg-background`, `bg-card`) | dialog body, grid body |
-| (none) | `--surface-canvas` (`bg-surface-canvas`): neutral grey with 6% of `--brand` | the shell background behind the panes (§12) |
+| (none) | `--surface-canvas` (`bg-surface-canvas`): light neutral grey with 3% of `--brand` | the shell background behind the panes (§12) |
 | `#fff` | `--surface-pane` (`bg-surface-pane`) = `--background` | the panes that hold content (§12) |
-| `#f8f9fa` (Bootstrap light), `#f4f4f4`, `#f3f2f1`, `#f5f5f5` | `--surface-page` (`bg-surface-page`), now an alias of `--surface-canvas` | page background, editor body, grid footer rows |
+| `#f8f9fa` (Bootstrap light), `#f4f4f4`, `#f3f2f1`, `#f5f5f5` | `--surface-page` (`bg-surface-page`, `#F7F8FA`): a subtle neutral grey inside panes and dialogs | grid header and footer, toolbars, editor body |
 | `#fafafb` | `--surface-section` (`bg-surface-section`, `#F7F8FA`) | form section cards in dialogs (invoice-detail convention) |
 | `rgba(0,0,0,.06)` | `--border-section` (`border-border-section`) | section card border |
 | `rgba(0,0,0,.12)` / `#0000001f` (field outline, dividers), `#ddd`, `#d4d4d4`, `#d6d5d5`, `#e0e0e0` | `--border` / `--input` (`border-border`, `border-input`) | hairlines, field outlines, dialog dividers |
@@ -209,14 +209,14 @@ Selected-row text colour (`--grid-selected-row-fg`) is applied with a `rowClassR
 
 ## 12. Shell: app bar, canvas and panes (D-37)
 
-The visual direction is an **office suite, fresh** (PO decision 2026-12-11): an app bar with the app launcher and search, a nav pane, a command bar, and content in white panes that float on a lightly tinted canvas. Reference sketches: the "Office suite, fresh" artboards in the design canvas *OpenTMS style options* (https://claude.ai/artifact/86tYHZLz73Qn2vCWf8V3Yh).
+The visual direction is an **office suite, fresh** (PO decision 2026-12-11): an app bar in the house colour with the app launcher (a flyout with **Find apps** and colourful app tiles), a nav pane, a command bar, and content in white panes that float on a light grey canvas. Reference sketches: the "Office suite, fresh" artboards in the design canvas *OpenTMS style options* (https://claude.ai/artifact/86tYHZLz73Qn2vCWf8V3Yh).
 
 | Token | Utility | Value | Used for |
 |---|---|---|---|
-| `--app-bar-bg` / `--app-bar-fg` / `--app-bar-muted` | `bg-app-bar`, `text-app-bar-foreground`, `text-app-bar-muted` | light: canvas + foreground; solid: `--brand-accent` + its foreground | the app bar |
+| `--app-bar-bg` / `--app-bar-fg` / `--app-bar-muted` | `bg-app-bar`, `text-app-bar-foreground`, `text-app-bar-muted` | solid (default): `--brand-accent` + its computed foreground; light: canvas + foreground | the app bar |
 | `--app-bar-search-bg` | `bg-app-bar-search` | `--background` | the search box in the app bar |
 | `--spacing-app-bar` | `h-app-bar` | 48px | app bar height |
-| `--surface-canvas` | `bg-surface-canvas` | grey + 6% brand | everything behind the panes, the nav pane included |
+| `--surface-canvas` | `bg-surface-canvas` | light grey + 3% brand | everything behind the panes, the nav pane included |
 | `--surface-pane` | `bg-surface-pane` | `--background` | command bar pane, list pane, reading pane, side panes |
 | `--pane-gap` | `gap-pane`, `p-pane` | 8px | space between panes and around them |
 | `--pane-radius` | `rounded-pane` | 12px | pane corners |

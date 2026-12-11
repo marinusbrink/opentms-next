@@ -43,24 +43,24 @@
   --primary-foreground: var(--brand-foreground);
   --ring: var(--brand);
 
-  /* Shell: canvas and panes (UI-TOK-010, D-37). The canvas is a neutral grey with a trace
-     of the house colour; content sits on white panes that float on it. */
-  --surface-canvas: color-mix(in oklab, var(--brand) 6%, #E9EDF2);
+  /* Shell: canvas and panes (UI-TOK-010, D-37). The canvas is a light neutral grey with a faint
+     trace of the house colour; content sits on white panes that float on it. */
+  --surface-canvas: color-mix(in oklab, var(--brand) 3%, #F0F1F3);
   --surface-pane: var(--background);
   --pane-gap: 8px;
   --pane-radius: 12px;
   --pane-shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 4px 16px rgb(16 24 40 / 0.05);
 
-  /* App bar. Style "light" (default): the bar is part of the canvas. Style "solid":
-     applyTenantTheme() sets data-app-bar="solid" on <html> and the bar takes the second
-     house colour (see the rule below this block). */
-  --app-bar-bg: var(--surface-canvas);
-  --app-bar-fg: var(--foreground);
-  --app-bar-muted: var(--muted-foreground);
+  /* App bar. Style "solid" (default): the bar takes the second house colour (office blue unless the company
+     chose otherwise), with white or dark text computed for it. Style "light": applyTenantTheme() sets
+     data-app-bar="light" on <html> and the bar becomes part of the canvas (see the rule below this block). */
+  --app-bar-bg: var(--brand-accent);
+  --app-bar-fg: var(--brand-accent-foreground);
+  --app-bar-muted: color-mix(in oklab, var(--brand-accent-foreground) 75%, var(--brand-accent));
   --app-bar-search-bg: var(--background);
 
-  /* Older surfaces keep their names; the page colour is now the canvas. */
-  --surface-page: var(--surface-canvas);
+  /* A subtle neutral grey inside panes and dialogs: toolbars, grid header and footer, the editor body. */
+  --surface-page: #F7F8FA;
   --surface-section: #F7F8FA;   /* form section cards in dialogs */
   --border-section: rgb(0 0 0 / 0.06);
 
@@ -102,10 +102,10 @@
   --grid-selected-row-fg: var(--foreground);
 }
 
-:root[data-app-bar="solid"] {
-  --app-bar-bg: var(--brand-accent);
-  --app-bar-fg: var(--brand-accent-foreground);
-  --app-bar-muted: color-mix(in oklab, var(--brand-accent-foreground) 75%, var(--brand-accent));
+:root[data-app-bar="light"] {
+  --app-bar-bg: var(--surface-canvas);
+  --app-bar-fg: var(--foreground);
+  --app-bar-muted: var(--muted-foreground);
   --app-bar-search-bg: var(--background);
 }
 
@@ -113,7 +113,8 @@
   --brand-subtle: color-mix(in oklab, var(--brand) 22%, black);
   --brand-soft: color-mix(in oklab, var(--brand) 35%, black);
   --brand-text: color-mix(in oklab, var(--brand) 70%, white);
-  --surface-canvas: color-mix(in oklab, var(--brand) 6%, #0E1116);
+  --surface-canvas: color-mix(in oklab, var(--brand) 4%, #0E1116);
+  --surface-page: oklch(0.22 0 0);
   --surface-pane: oklch(0.205 0 0);
   --pane-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   --surface-section: oklch(0.24 0 0);

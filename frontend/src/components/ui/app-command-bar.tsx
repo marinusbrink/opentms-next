@@ -288,7 +288,7 @@ function AppCommandBarNewStyle({ commands, selectionCount, className, trailing, 
     <TooltipProvider>
       <div
         className={cn(
-          "flex h-10 items-center border-b-2 border-b-border bg-surface-page",
+          "flex h-10 items-center border-b border-b-border bg-surface-pane",
           className,
         )}
       >
