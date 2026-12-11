@@ -97,6 +97,32 @@ export function applyHouseColours(colours: HouseColours, root: HTMLElement = doc
   root.dataset.appBar = colours.appBarStyle;
 }
 
+const PREVIEW_KEY = "opentms.houseColourPreview";
+
+/* Development only: try house colours before their settings exist, with ?house=FBA91A&house2=1F3A5F&appBar=solid
+ * (hex without "#"; house2 and appBar are optional). The choice lasts for the browser tab; ?house=off clears it. */
+export function readHouseColourPreview(search: string, storage: Storage): HouseColours | null {
+  const params = new URLSearchParams(search);
+  const house = params.get("house");
+  if (house === "off") {
+    storage.removeItem(PREVIEW_KEY);
+    return null;
+  }
+  if (house) {
+    const main = `#${house}`;
+    if (!HEX_COLOUR.test(main)) return null;
+    const second = params.get("house2");
+    const accent = second && HEX_COLOUR.test(`#${second}`) ? `#${second}` : main;
+    const appBarStyle: AppBarStyle = params.get("appBar") === "solid" ? "solid" : "light";
+    const preview = { main, accent, appBarStyle };
+    storage.setItem(PREVIEW_KEY, JSON.stringify(preview));
+    return preview;
+  }
+  const stored = storage.getItem(PREVIEW_KEY);
+  return stored ? (JSON.parse(stored) as HouseColours) : null;
+}
+
 export function applyTenantTheme(settings: TenantUiSettings): void {
-  applyHouseColours(resolveHouseColours(settings));
+  const preview = import.meta.env.DEV ? readHouseColourPreview(window.location.search, window.sessionStorage) : null;
+  applyHouseColours(preview ?? resolveHouseColours(settings));
 }

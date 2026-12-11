@@ -8,6 +8,7 @@ import {
   DARK_FOREGROUND,
   foregroundFor,
   readableTextColour,
+  readHouseColourPreview,
   resolveBrand,
   resolveHouseColours,
 } from "@/lib/theme/apply-tenant-theme";
@@ -65,5 +66,20 @@ describe("house colours (D-36, UI-TOK-002/003)", () => {
     expect(root.style.getPropertyValue("--brand-accent-foreground")).toBe("#FFFFFF");
     expect(contrastRatio(root.style.getPropertyValue("--brand-text"), "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
     expect(root.dataset.appBar).toBe("solid");
+  });
+});
+
+describe("house colour preview (development only)", () => {
+  it("reads the colours from the query string and keeps them for the tab", () => {
+    sessionStorage.clear();
+    expect(readHouseColourPreview("?house=FBA91A&house2=1F3A5F&appBar=solid", sessionStorage)).toEqual({ main: "#FBA91A", accent: "#1F3A5F", appBarStyle: "solid" });
+    expect(readHouseColourPreview("", sessionStorage)).toEqual({ main: "#FBA91A", accent: "#1F3A5F", appBarStyle: "solid" });
+    expect(readHouseColourPreview("?house=off", sessionStorage)).toBeNull();
+    expect(readHouseColourPreview("", sessionStorage)).toBeNull();
+  });
+
+  it("ignores a value that is not a colour", () => {
+    sessionStorage.clear();
+    expect(readHouseColourPreview("?house=red;}", sessionStorage)).toBeNull();
   });
 });
